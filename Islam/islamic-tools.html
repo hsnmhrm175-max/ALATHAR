@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7403580838932330">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>أدوات إسلامية إلكترونية | حاسبة الزكاة والمواريث والأذكار والمسابقات</title>
+
+<meta name="description" content="استخدم أدوات منصة الأثر الإسلامية: حاسبة الزكاة وحاسبة المواريث الشرعية، وعداد الذكر الإلكتروني، والمسابقات الدينية اليومية، في تجربة رقمية سهلة ومفيدة.">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+
+<script>
+(function () {
+  if (!document.documentElement.classList.contains("is-app")) return;
+  navigator.share = function (d) {
+    d = d || {};
+    var b = window.median || window.gonative;
+    if (b && b.share && b.share.sharePage) {
+      var url = d.url || location.href;
+      var text = [d.title, d.text].filter(Boolean).join("\n");
+      if (text.indexOf(url) > -1) text = text.split(url).join("").trim(); /* عشان اللينك ما يتكررش */
+      try { b.share.sharePage({ url: url, text: text }); return Promise.resolve(); } catch (e) {}
+    }
+    return Promise.reject(new Error("share unavailable"));
+  };
+  navigator.canShare = function () { return true; };
+})();
+</script>
+
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/zaka.css">
+</head>
+<body>
+
+<!-- =========================================
+     بوابة الترحيب والانتقال السريع للأدوات
+     ========================================= -->
+<section class="tools-intro-section" aria-label="بوابة أدوات منصة الأثر">
+    <div class="tools-intro-panel">
+        <span class="tools-intro-kicker" id="tools-welcome-kicker">أهلًا بك في منصة الأثر</span>
+        <h1 id="tools-welcome-title">ابدأ رحلتك من هنا</h1>
+        <p id="tools-welcome-desc">
+            أدوات نافعة تجمع بين العلم والذكر والتفاعل، اختر ما تحتاج إليه وانتقل إليه مباشرة.
+        </p>
+        <span class="tools-intro-ornament" aria-hidden="true">
+            <i></i><i></i><i></i>
+        </span>
+    </div>
+
+    <nav class="tools-shortcuts" aria-label="اختصارات أدوات المنصة">
+
+        <!-- حاسبة المواريث -->
+        <a class="tool-shortcut tool-shortcut--inheritance" href="#inheritance-section">
+            <span class="tool-shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v17M7 20h10M5 7h14M7 7l-4 6h8L7 7Zm10 0-4 6h8l-4-6Z"/>
+                    <path d="M12 3 10.5 5M12 3 13.5 5"/>
+                </svg>
+            </span>
+            <span class="tool-shortcut-copy">
+                <strong id="shortcut-inherit-title">حاسبة المواريث</strong>
+                <small id="shortcut-inherit-desc">احسب أنصبة الورثة بسهولة</small>
+            </span>
+            <span class="tool-shortcut-arrow" aria-hidden="true">←</span>
+        </a>
+
+        <!-- حاسبة الزكاة -->
+        <a class="tool-shortcut tool-shortcut--zakat" href="#zakat-section">
+            <span class="tool-shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="12" rx="8.5" ry="9.5"/>
+                    <path d="M15.5 8.5c-.7-.8-1.8-1.2-3.2-1.2-1.8 0-3 .8-3 2s1.2 1.8 3 2.2 3 1 3 2.3-1.2 2.1-3.2 2.1c-1.4 0-2.6-.5-3.5-1.4M12 5.5v13"/>
+                </svg>
+            </span>
+            <span class="tool-shortcut-copy">
+                <strong id="shortcut-zakat-title">حاسبة الزكاة</strong>
+                <small id="shortcut-zakat-desc">احسب زكاة مالك وأنواعها</small>
+            </span>
+            <span class="tool-shortcut-arrow" aria-hidden="true">←</span>
+        </a>
+
+        <!-- الأذكار والتسبيح -->
+        <a class="tool-shortcut tool-shortcut--dhikr" href="#zekr">
+            <span class="tool-shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/>
+                    <path d="M12 3.5v2M5.9 6.1l1.4 1.4M3.5 12h2M5.9 17.9l1.4-1.4M12 20.5v-2M18.1 17.9l-1.4-1.4"/>
+                    <circle cx="12" cy="12" r="2.2"/>
+                    <path d="M17 4.5 20 3l-.8 3.2"/>
+                </svg>
+            </span>
+            <span class="tool-shortcut-copy">
+                <strong id="shortcut-dhikr-title">الأذكار والتسبيح</strong>
+                <small id="shortcut-dhikr-desc">اذكر الله وتابع عدادك</small>
+            </span>
+            <span class="tool-shortcut-arrow" aria-hidden="true">←</span>
+        </a>
+
+        <!-- المسابقة اليومية -->
+        <a class="tool-shortcut tool-shortcut--quiz" href="#comp">
+            <span class="tool-shortcut-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z"/>
+                    <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12.5V17M8.5 21h7M10 17h4l1 4H9l1-4Z"/>
+                </svg>
+            </span>
+            <span class="tool-shortcut-copy">
+                <strong id="shortcut-quiz-title">المسابقة اليومية</strong>
+                <small id="shortcut-quiz-desc">اختبر معلوماتك كل يوم</small>
+            </span>
+            <span class="tool-shortcut-arrow" aria-hidden="true">←</span>
+        </a>
+
+    </nav>
+</section>
+
+<button type="button" id="toolsBackBtn"
+        class="tools-back-button"
+        onclick="showToolsHome()"
+        style="display:none;">
+    ← العودة إلى الأدوات
+</button>
+<!-- =========================================
+     حاسبة المواريث الأصلية
+     ========================================= -->
+<section id="inheritance-section" class="inheritance-box">
+<div class="icon-cartoon">
+<svg viewBox="0 0 100 100">
+    <ellipse cx="50" cy="96" rx="28" ry="3" fill="rgba(0,0,0,0.4)"/>
+    <rect x="25" y="87" width="50" height="6" fill="#B8860B" rx="3" stroke="#8B6914" stroke-width="1.5"/>
+    <rect x="48" y="20" width="4" height="67" fill="#B8860B" rx="2"/>
+    <rect x="47" y="19" width="6" height="3" fill="#DAA520" rx="1"/>
+    <circle cx="50" cy="21.5" r="2" fill="#DAA520" stroke="#8B6914" stroke-width="0.8"/>
+    <line x1="22" y1="21.5" x2="78" y2="21.5" stroke="#B8860B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="26" y1="21.5" x2="24" y2="50" stroke="#DAA520" stroke-width="1.5"/>
+    <line x1="28" y1="21.5" x2="26" y2="50" stroke="#DAA520" stroke-width="1.5"/>
+    <ellipse cx="25" cy="55" rx="10" ry="3" fill="#B8860B" stroke="#8B6914" stroke-width="1.5"/>
+    <ellipse cx="25" cy="56.5" rx="8" ry="1.5" fill="#DAA520" opacity="0.6"/>
+    <line x1="72" y1="21.5" x2="74" y2="50" stroke="#DAA520" stroke-width="1.5"/>
+    <line x1="74" y1="21.5" x2="76" y2="50" stroke="#DAA520" stroke-width="1.5"/>
+    <ellipse cx="75" cy="55" rx="10" ry="3" fill="#B8860B" stroke="#8B6914" stroke-width="1.5"/>
+    <ellipse cx="75" cy="56.5" rx="8" ry="1.5" fill="#DAA520" opacity="0.6"/>
+</svg>
+</div>
+    </div>
+
+    <h3 id="inherit-title">حاسبة المواريث الشاملة</h3>
+    <p id="inherit-sub" class="sub">لحساب المسائل المعقدة يجب العودة الى شيخ متخصص</p>
+
+    <div class="form-group">
+        <label id="label-estate">قيمة التركة الصافية بعد الديون والوصية</label>
+        <input type="number" id="estate" placeholder="مثال: 1000000">
+    </div>
+
+    <div class="heirs-section">
+        <h4 id="sec-title-1">الزوجية والأصول</h4>
+        <div class="heirs-grid">
+            <div class="heir-item"><label id="label-husband">الزوج</label><input type="number" id="زوج" min="0" max="1" value="0"></div>
+            <div class="heir-item"><label id="label-wife">الزوجة</label><input type="number" id="زوجة" min="0" max="1" value="0"></div>
+            <div class="heir-item"><label id="label-father">الأب</label><input type="number" id="أب" min="0" max="1" value="0"></div>
+            <div class="heir-item"><label id="label-mother">الأم</label><input type="number" id="أم" min="0" max="1" value="0"></div>
+            <div class="heir-item"><label id="label-g-father">الجد</label><input type="number" id="جد" min="0" max="1" value="0"></div>
+            <div class="heir-item"><label id="label-gm-mother">الجدة لأم</label><input type="number" id="جدة_لأم" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-gf-mother">الجدة لأب</label><input type="number" id="جدة_لأب" min="0" value="0"></div>
+        </div>
+
+        <h4 id="sec-title-2">الفروع</h4>
+        <div class="heirs-grid">
+            <div class="heir-item"><label id="label-son">الابن</label><input type="number" id="ابن" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-daughter">البنت</label><input type="number" id="بنت" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-son-son">ابن الابن</label><input type="number" id="ابن_ابن" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-son-daughter">بنت الابن</label><input type="number" id="بنت_ابن" min="0" value="0"></div>
+        </div>
+
+        <h4 id="sec-title-3">الحواشي - الإخوة والأخوات</h4>
+        <div class="heirs-grid">
+            <div class="heir-item"><label id="label-b-full">أخ شقيق</label><input type="number" id="أخ_ش" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-s-full">أخت شقيقة</label><input type="number" id="أخت_ش" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-b-father">أخ لأب</label><input type="number" id="أخ_لأب" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-s-father">أخت لأب</label><input type="number" id="أخت_لأب" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-b-mother">أخ لأم</label><input type="number" id="أخ_لأم" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-s-mother">أخت لأم</label><input type="number" id="أخت_لأم" min="0" value="0"></div>
+        </div>
+
+        <h4 id="sec-title-4">العصبات</h4>
+        <div class="heirs-grid">
+            <div class="heir-item"><label id="label-u-full">العم الشقيق</label><input type="number" id="عم_ش" min="0" value="0"></div>
+            <div class="heir-item"><label id="label-u-son">ابن العم</label><input type="number" id="ابن_عم" min="0" value="0"></div>
+        </div>
+    </div>
+
+    <button id="calc-btn" class="calc-btn" onclick="calculateInheritance()">احسب الأنصبة الآن</button>
+
+    <div id="result" class="result-box" style="display:none;">
+        <h4 id="result-title">نتيجة التوزيع</h4>
+        <div id="resultContent"></div>
+    </div>
+
+    <div id="note-text" class="note">* البرنامج على مذهب الجمهور. المسائل الشاذة استفتِ دار الإفتاء</div>
+</section>
+
+<div class="zakat-divider"></div>
+
+<div id="zakat-section" class="zakat-container">
+    <div class="zakat-header">
+        <div class="zakat-icon">
+            <svg viewBox="0 0 100 100">
+                <path d="M15 40 Q15 25 30 25 L70 25 Q85 25 85 40 L85 75 Q85 85 70 85 L30 85 Q15 85 15 75 Z" fill="url(#gold)" stroke="#B8860B" stroke-width="2.5"/>
+                <path d="M30 25 Q50 15 70 25" fill="#FFD700" stroke="#B8860B" stroke-width="2"/>
+                <text x="50" y="60" text-anchor="middle" fill="#000" font-size="26" font-weight="900">$</text>
+                <defs>
+                    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFD700"/>
+                        <stop offset="100%" stop-color="#B8860B"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <h2 id="zakat-title">حاسبة الزكاة</h2>
+        <p id="zakat-subtitle">طهارة مالك ونماؤه</p>
+    </div>
+
+    <div class="zakat-types">
+        <button type="button" id="btn-zakat-money" onclick="window.showZakatForm('money', this)">المال</button>
+        <button type="button" id="btn-zakat-gold" onclick="window.showZakatForm('gold', this)">الذهب</button>
+        <button type="button" id="btn-zakat-crops" onclick="window.showZakatForm('crops', this)">الزروع والثمار</button>
+        <button type="button" id="btn-zakat-trade" onclick="window.showZakatForm('trade', this)">التجارة</button>
+        <button type="button" id="btn-zakat-livestock" onclick="window.showZakatForm('livestock', this)">الأنعام</button>
+    </div>
+
+    <div id="zakat-form-container"></div>
+
+    <div id="zakat-result" class="zakat-result">
+        <div id="zakat-result-title" class="result-title">النتيجة</div>
+        <div id="zakat-result-text"></div>
+        <button type="button" id="zakat-reset-btn" class="reset-btn" onclick="window.resetZakat()">حساب جديد</button>
+    </div>
+</div>
+<!-- =========================================
+     قسم الأذكار والتسبيح
+     ========================================= -->
+<div class="dhikr-scoped-wrapper" id="zekr">
+
+    <section class="dhikr-box" id="main-zekr-card">
+        <h4 id="main-card-title">عطر فمك بذكر الله</h4>
+
+        <div class="circle-container">
+            <svg class="progress-ring" width="140" height="140">
+                <circle class="progress-ring-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="progress-ring-fill" cx="70" cy="70" r="60" id="progressCircle"></circle>
+            </svg>
+            <div id="count">0</div>
+        </div>
+
+        <div class="dhikr-text-display" style="margin-top: 15px;">
+            <h2 id="tasbihBtn" style="cursor:pointer; user-select:none;">سبحان الله</h2>
+        </div>
+
+        <div class="dhikr-share-container">
+            <button id="shareMainZekrBtn" class="dhikr-share-btn" title="مشاركة الذكر">🔗 مشاركة الذكر الحالي</button>
+        </div>
+
+        <div class="dhikr-controls-row" style="margin-top: 15px;">
+            <button id="addZekrBtn" class="dhikr-secondary-btn">➕ أضف ذكر مخصص</button>
+            <button id="favZekrBtn" class="dhikr-secondary-btn">⭐ أذكاري المفضلة</button>
+        </div>
+
+        <div id="my-favorites-buttons-zone" class="fav-zone-hidden"></div>
+
+        <button id="resetBtn" class="dhikr-reset-danger-btn">🗑️ تصفير وإعادة تعيين البيانات</button>
+    </section>
+
+    <section class="dhikr-box fav-card-hidden" id="custom-fav-card">
+        <h4 id="fav-card-title">اجعل قلبك مع الله</h4>
+
+        <div class="circle-container">
+            <svg class="progress-ring" width="140" height="140">
+                <circle class="progress-ring-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="progress-ring-fill" cx="70" cy="70" r="60" id="favProgressCircle"></circle>
+            </svg>
+            <div id="fav-count">0</div>
+        </div>
+
+        <div class="dhikr-text-display" style="margin-top: 15px;">
+            <h2 id="favTasbihBtn" style="cursor:pointer; user-select:none;">ذكري المفضل</h2>
+        </div>
+
+        <div class="dhikr-share-container">
+            <button id="shareFavZekrBtn" class="dhikr-share-btn" title="مشاركة الذكر">🔗 مشاركة هذا الذكر</button>
+        </div>
+
+        <button id="favResetBtn" class="dhikr-secondary-btn" style="margin-top: 10px; width: 100%;">🔄 إعادة عداد هذا الذكر</button>
+
+        <button id="backToMainBtn" class="dhikr-back-btn" style="margin-top: 10px; width: 100%;">📋 العودة للقائمة الرئيسية</button>
+    </section>
+
+</div>
+
+
+<!-- =========================================
+     المسابقة اليومية
+     ========================================= -->
+<div class="quiz-scoped-wrapper" id="comp">
+    <div class="quiz-card-container">
+
+        <h1 id="quiz-main-title" class="quiz-main-title">المسابقة اليومية</h1>
+
+        <div class="quiz-stats-board">
+            <div id="quiz-high-score-label" class="stat-box mt-4">
+                أعلى نتيجة مسجلة: <span id="quiz-high-score">0</span>
+            </div>
+        </div>
+
+        <div id="quiz-cats-menu" class="quiz-categories-grid">
+            <button id="btn-quiz-quran" class="quiz-btn neon-gold" onclick="quizApp.startCategory('quran')">أسئلة القرآن الكريم</button>
+            <button id="btn-quiz-seerah" class="quiz-btn neon-cyan" onclick="quizApp.startCategory('seerah')">السيرة النبوية الشريفة</button>
+            <button id="btn-quiz-hadith" class="quiz-btn neon-purple" onclick="quizApp.startCategory('hadith')">الحديث الشريف وعلوم التفسير</button>
+            <button id="btn-quiz-general" class="quiz-btn neon-green" onclick="quizApp.startCategory('general')">اختبار الذكاء والقدرات العامة</button>
+        </div>
+
+        <div id="quiz-game-zone" class="quiz-zone-hidden">
+            <div class="quiz-zone-header">
+                <span id="quiz-difficulty-tag" class="diff-tag"></span>
+                <div id="quiz-timer-box" class="quiz-timer">20</div>
+                <span id="quiz-progress-text">السؤال الأول من 5</span>
+            </div>
+
+            <h3 id="quiz-question-text">نص السؤال هنا؟</h3>
+            <div id="quiz-options-container" class="quiz-options-vertical"></div>
+
+            <button id="quiz-next-btn" class="quiz-action-btn" onclick="quizApp.nextQuestion()" disabled>
+                الانتقال للسؤال التالي
+            </button>
+        </div>
+
+        <div id="quiz-result-zone" class="quiz-zone-hidden">
+            <h2 id="quiz-result-title" class="result-title">🎯 اكتمل التحدي اليومي</h2>
+            <p id="quiz-result-score" class="result-score">
+                حصيلتك النهائية: <span id="quiz-final-score">0</span> من أصل 5
+            </p>
+            <div id="quiz-feedback-msg" style="color: #bbb; margin-bottom: 25px; line-height: 1.6;"></div>
+            <button id="quiz-reset-main-btn" class="quiz-action-btn reset-btn" onclick="quizApp.resetToMain()">
+                العودة إلى القائمة الرئيسية
+            </button>
+        </div>
+
+        <div class="quiz-footer-reset-zone">
+            <button id="quiz-clear-data-btn" class="quiz-clear-data-btn" onclick="quizApp.clearAllData()">
+                إعادة تعيين كافة البيانات والمستويات
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div id="customLangWrapper" style="position:fixed; bottom:16px; left:16px; z-index:99999999;">
+
+    <button type="button" id="customLangBtn"
+        onclick="toggleLanguageMenu()"
+        style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:48px;
+        height:48px;
+        padding:0;
+        background:linear-gradient(135deg, rgba(15,35,80,.95), rgba(10,22,52,.98));
+        border:1.5px solid rgba(212,175,55,.65);
+        border-radius:50%;
+        color:#f6d574;
+        cursor:pointer;
+        box-shadow:0 10px 28px rgba(8,18,45,.45);
+        backdrop-filter:blur(16px);
+        -webkit-backdrop-filter:blur(16px);
+        transition:all .3s ease;
+        "
+        onmouseover="this.style.transform='translateY(-4px) scale(1.06)'; this.style.background='linear-gradient(135deg,#d4af37,#f3d06b)'; this.style.color='#0a1634'; this.querySelector('.globe-svg').style.transform='rotate(180deg)';"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.background='linear-gradient(135deg,rgba(15,35,80,.95),rgba(10,22,52,.98))'; this.style.color='#f6d574'; this.querySelector('.globe-svg').style.transform='rotate(0deg)';">
+
+        <svg class="globe-svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"
+            style="width:23px;height:23px;transition:transform .6s ease;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+    </button>
+
+    <!-- قائمة اختيار اللغة -->
+    <div id="languageMenu" style="
+        display:none;
+        position:absolute;
+        bottom:60px;
+        left:0;
+        width:165px;
+        padding:7px;
+        background:linear-gradient(145deg,#142344,#0a1634);
+        border:1px solid rgba(212,175,55,.65);
+        border-radius:14px;
+        box-shadow:0 12px 30px rgba(0,0,0,.4);
+        direction:rtl;
+    ">
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('ar')">
+            <span class="lang-name">العربية</span>
+            <span class="lang-code">AR</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('en')">
+            <span class="lang-name">English</span>
+            <span class="lang-code">EN</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('fr')">
+            <span class="lang-name">Français</span>
+            <span class="lang-code">FR</span>
+        </button>
+
+    </div>
+</div>
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+/* قائمة اللغات */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+</style>
+<script>
+let cyberBeastIndex = 0;
+const cyberBeastTotalSlides = 6;
+let cyberSliderTimer;
+
+function updateCyberBeastSlider() {
+    const track = document.getElementById('cyber-beast-track');
+    const dots = document.querySelectorAll('.cyber-beast-dot');
+
+    let movePercentage = cyberBeastIndex * (100 / cyberBeastTotalSlides);
+    track.style.transform = `translateX(${movePercentage}%)`;
+
+    dots.forEach((dot, idx) => {
+        if (idx === cyberBeastIndex) {
+            dot.classList.add('cyber-beast-dot-active');
+        } else {
+            dot.classList.remove('cyber-beast-dot-active');
+        }
+    });
+}
+
+function cyberBeastMove(direction) {
+    cyberBeastIndex += direction;
+
+    if (cyberBeastIndex >= cyberBeastTotalSlides) {
+        cyberBeastIndex = 0;
+    } else if (cyberBeastIndex < 0) {
+        cyberBeastIndex = cyberBeastTotalSlides - 1;
+    }
+    updateCyberBeastSlider();
+}
+
+function cyberBeastGo(index) {
+    cyberBeastIndex = index;
+    updateCyberBeastSlider();
+}
+
+function startCyberAutoPlay() {
+    cyberSliderTimer = setInterval(() => {
+        cyberBeastMove(1);
+    }, 4000);
+}
+
+function stopCyberAutoPlay() {
+    clearInterval(cyberSliderTimer);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    startCyberAutoPlay();
+
+    const container = document.querySelector('.cyber-beast-container');
+    if (container) {
+        container.addEventListener('mouseenter', stopCyberAutoPlay);
+        container.addEventListener('mouseleave', startCyberAutoPlay);
+    }
+});
+
+
+// ==============================================
+// بنك الأسئلة - اليوم الأول والثاني
+// ==============================================
+const quizDatabase = {
+    quran: {
+        day1: [
+            { q: "ما هي السورة الكريمة التي تعدل قراءتها ثلث القرآن الكريم؟", o: ["سورة الفاتحة", "سورة الكهف", "سورة الإخلاص", "سورة يس"], a: 2, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي أقصر سورة في القرآن الكريم من حيث عدد الآيات؟", o: ["سورة العصر", "سورة الكوثر", "سورة الإخلاص", "سورة الناس"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "أي من السور القرآنية الآتية سُميت باسم كوكب من الأجرام السماوية؟", o: ["سورة النجم", "سورة القمر", "سورة الشمس", "سورة الطارق"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما هي السورة الكريمة الوحيدة التي وردت فيها آية البسملة مرتين؟", o: ["سورة النمل", "سورة التوبة", "سورة النحل", "سورة النور"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "في أي السور الكريمة وردت الآية الجامعة التي تضم جميع حروف اللغة العربية؟", o: ["سورة البقرة", "سورة الفتح", "سورة آل عمران", "سورة المائدة"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day2: [
+            { q: "ما هي السورة التي تُفتتح بها القراءات في المصحف الشريف وتُسمى بالسبع المثاني؟", o: ["سورة الناس", "سورة الفاتحة", "سورة البقرة", "سورة الإخلاص"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي أطول سورة في القرآن الكريم من حيث عدد الآيات والصفحات؟", o: ["سورة آل عمران", "سورة Mائدة", "سورة النساء", "سورة البقرة"], a: 3, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي السورة التي عُرفت في الأثر والعلوم القرآنية بلقب (عروس القرآن)؟", o: ["سورة الرحمن", "سورة يس", "سورة الواقعة", "سورة الملك"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "سورة قرآنية تُسمى باسم أحد مواقيت الصلاة المفروضة، فما هي؟", o: ["سورة الفجر", "سورة العصر", "سورة الضحى", "سورة الليل"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما هي السورة التي يبلغ عدد آياتها ثلاثين آية وتشفع لصاحبها حتى يُغفر له？", o: ["سورة الكهف", "سورة يس", "سورة الملك", "سورة السجدة"], a: 2, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    seerah: {
+        day1: [
+            { q: "أين كانت ولادة النبي المصطفى محمد صلى الله عليه وسلم؟", o: ["المدينة المنورة", "مكة المكرمة", "مدينة الطائف", "بيت المقدس"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما اسم والدة النبي صلى الله عليه وسلم ونسبها الشريف؟", o: ["آمنة بنت وهب", "حليمة السعدية", "خديجة بنت خويلد", "فاطمة بنت أسد"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي أولى الغزوات التاريخية التي قادها المسلمون في العهد النبوي؟", o: ["غزوة أحد", "غزوة بدر الكبرى", "غزوة الخندق", "غزوة خيبر"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "كم بلغ عمر النبي صلى الله عليه وسلم حين نزل عليه الوحي بالرسالة؟", o: ["ثلاثون عاماً", "خمسة وثلاثون عاماً", "أربعون عاماً", "خمسة وأربعون عاماً"], a: 2, d: "مستوى صعب", c: "diff-hard" },
+            { q: "من هو الصحابي الجليل الذي نال شرف مرافقة النبي أثناء الهجرة المباركة؟", o: ["عمر بن الخطاب", "علي بن أبي طالب", "أبو بكر الصديق", "عثمان بن عفان"], a: 2, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day2: [
+            { q: "ما هو اسم مرضعة النبي صلى الله عليه وسلم التي عاش معها في البادية؟", o: ["ثويبة الأسلمية", "حليمة السعدية", "أم أيمن", "فاطمة بنت أسد"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما اسم والد النبي صلى الله عليه وسلم الذي توفي قبل ولادته؟", o: ["عبد المطلب", "أبو طالب", "عبد الله", "حمزة"], a: 2, d: "مستوى سهل", c: "diff-easy" },
+            { q: "من هي أولى زوجات النبي صلى الله عليه وسلم وأم أولاده عدا إبراهيم؟", o: ["عائشة بنت أبي بكر", "خديجة بنت خويلد", "حفصة بنت عمر", "زينب بنت خزيمة"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "في أي الغزوات جُرح وجه النبي صلى الله عليه وسلم وكسرت رباعيته الشريفة؟", o: ["غزوة بدر", "غزوة أحد", "غزوة الخندق", "غزوة حنين"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "كم عدد السنوات التي قضاها النبي صلى الله عليه وسلم في مكة يدعو جهراً وسراً قبل الهجرة؟", o: ["10 سنوات", "13 سنة", "15 سنة", "23 سنة"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    hadith: {
+        day1: [
+            { q: "من هو الصَّحابيّ الجليل الذي يُعدُّ أكثر روايةً للأحاديث النبوية الشريفة؟", o: ["أبو هريرة رضي الله عنه", "عبد الله بن عمر", "أنس بن مالك", "أم المؤمنين عائشة"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو أصحّ كتاب جُمعت فيه الأحاديث النبوية بعد كتاب الله عز وجل؟", o: ["صحيح مسلم", "صحيح البخاري", "سنن الترمذي", "مسند الإمام أحمد"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو التعريف الدقيق للمصطلح الحديثي المعروف بالحديث المتواتر؟", o: ["ما رواه راوٍ واحد في كل طبقة", "ما رواه جمع غفير تحيل العادة تواطؤهم على الكذب", "ما ضعف سنده وانقطع", "ما أضيف إلى الصحابي من قول"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "أكمل قوله صلى الله عليه وسلم في الحديث الشريف: (إنَّما الأَعْمالُ بـ...)", o: ["النيات", "الخواتيم", "الجهد والعمل", "المقاصد"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما المقصود بـ التفسير بالرأي المذموم في علوم القرآن الكريم؟", o: ["التفسير بالدلالات اللغوية", "التفسير المعتمد على الهوى والجهل دون مسوغ علمي", "التفسير المبني على القياس الفقهي", "التفسير بمأثور الحديث"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day2: [
+            { q: "ما اسم الإمام الجليل المصنف لكتاب (الجامع الصحيح) الشهير بصحيح البخاري؟", o: ["محمد بن إسماعيل", "مسلم بن الحجاج", "أحمد بن حنبل", "مالك بن أنس"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو المصطلح الذي يُطلق على الحديث الذي سقط من سنده راوٍ واحد أو أكثر؟", o: ["الحديث المتصل", "الحديث الضعيف", "الحديث المرفوع", "الحديث الصحيح"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما اللقب العلمي الذي يُطلق على الإمامين (البخاري ومسلم) معاً في كتب الحديث؟", o: ["الشيخان", "القرينان", "الحافضان", "الإمامان"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما معنى مصطلح (الحديث القدسي) في علوم السنة النبوية؟", o: ["ما رواه النبي عن ربه عز وجل لفظاً أو معنى", "ما قاله الصحابي من تلقاء نفسه", "ما اتفق عليه أصحاب السنن الأربعة", "الحديث الضعيف جداً"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "من هو واضع ومؤسس علم مصطلح الحديث كعلم مستقل مستقر بكتاب مؤلف؟", o: ["الإمام البخاري", "الرامهرمزي", "ابن الصلاح", "الخطيب البغدادي"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    general: {
+        day1: [
+            { q: "ما هو الشيء الاعتباري الذي كلما أخذت منه واستقطعت كَبُر ونمى؟", o: ["الحفرة", "العمر الزمني", "المال والمدخرات", "البئر المائي"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الحيوان البري الذي يصنف علمياً كأسرع الثدييات على وجه الأرض؟", o: ["النمر المرقط", "الأسد الإفريقي", "الذئب القطبي", "الفهد الصياد"], a: 3, d: "مستوى سهل", c: "diff-easy" },
+            { q: "أمتلك أسناناً كثيرة ومصطفة، ومع ذلك لا يمكنني العض أو الأذى، فمن أنا؟", o: ["المنشار الحديدي", "المشط", "مفتاح الباب", "العجلة المسننة"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "عائلة تتألف من ست بنات، ولكل ابنة منهن أخ واحد، كم عدد أفراد العائلة؟", o: ["اثنا عشر فرداً", "سبعة أفراد", "تسعة أفراد", "أربعة عشر فرداً"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "سلك حديدي يحيط بحقل مربع الشكل طول ضلعه 10 أمتار، كم يبلغ طول السلك الإجمالي؟", o: ["عشرون متراً", "أربعون متراً", "مئة متر", "ستون متراً"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day2: [
+            { q: "ما هو الشيء الذي يكتب بكثرة ولكنه لا يستطيع قراءة حرف واحد مما كتب؟", o: ["الكتاب", "القلم", "الكمبيوتر", "السبورة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الكوكب الملقب في المجموعة الشمسية باسم الكوكب الأحمر؟", o: ["المريخ", "المشتري", "الزهرة", "عطارد"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الشيء الذي يتحدث بجميع لغات العالم ولكنه لا يملك لساناً؟", o: ["الراديو", "صدى الصوت", "البالبغاء", "التلفاز"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "أنا سائل شفاف إن تجمدت طفوت على سطحي وإن غليت تبخرت فمن أنا؟", o: ["الزيت", "الماء", "الخل", "الكحول"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "شخص ولد في عام 1990 وتوفي في عام 1990 وكان عمره عند الوفاة 60 عاماً، كيف حدث ذلك؟", o: ["لغز مستحيل", "مات في غرفة رقم 1990 في المستشفى وهو بعمر 60", "سنة الوفاة بالتاريخ الهجري", "خطأ في شهادة الوفاة"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    }
+};
+
+
+// ==============================================
+// بنك الأسئلة - اليوم الثالث والرابع
+// ==============================================
+const quizDatabaseDays3And4 = {
+    quran: {
+        day3: [
+            { q: "كم عدد أجزاء القرآن الكريم كاملاً؟", o: ["25 جزءاً", "30 جزءاً", "40 جزءاً", "35 جزءاً"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "بأي لفظ تبدأ السور الخمس المعروفة بالسور المُسبّحات؟", o: ["الحمد لله", "سبح أو يسبح", "يا أيها النبي", "قل أوحي"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي السورة الكريمة الخالية تماماً من آية البسملة في مطلعها؟", o: ["سورة التوبة", "سورة الأنفال", "سورة يونس", "سورة هود"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "في أي سورة قرآنية ورد ذكر قصة أصحاب الأخدود؟", o: ["سورة البروج", "سورة الطارق", "سورة الفجر", "سورة الغاشية"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما هي السورة التي ذكرت فيها قصة قارون وخسف الأرض به وبداره؟", o: ["سورة القصص", "سورة العنكبوت", "سورة النمل", "سورة الشعراء"], a: 0, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day4: [
+            { q: "من هو النبي الذي سُميت سورة طويلة في القرآن باسمه الكافي؟", o: ["يوسف عليه السلام", "هود عليه السلام", "يونس عليه السلام", "نوح عليه السلام"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي السورة التي لُقبت بـ (قلب القرآن) في المأثور؟", o: ["سورة الرحمن", "سورة الواقعة", "سورة الملك", "سورة يس"], a: 3, d: "مستوى سهل", c: "diff-easy" },
+            { q: "سورة سُميت باسم ثمرة مباركة ذُكرت في القرآن مقترنة بالزيتون، فما هي؟", o: ["سورة التين", "سورة النحل", "سورة الرمان", "سورة النحل"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما هي السورة التي انتهت جميع آياتها الكريمة بحرف الراء؟", o: ["سورة الكوثر", "سورة العصر", "سورة الإخلاص", "سورة الناس"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "كم عدد السور المكية في القرآن الكريم مقارنة بالمدنية؟", o: ["86 سورة", "28 سورة", "114 سورة", "90 سورة"], a: 0, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    seerah: {
+        day3: [
+            { q: "إلى أين كانت الهجرة الأولى لأصحاب النبي صلى الله عليه وسلم فراراً بدينهم؟", o: ["المدينة المنورة", "بلاد الحبشة", "اليمن", "الشام"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو اللقب الشهير الذي أطلقه أهل مكة على النبي قبل البعثة؟", o: ["الصادق الأمين", "الفاروق", "ذو النورين", "أسد الله"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما اسم ناقة النبي صلى الله عليه وسلم الشهيرة التي بركت في موضع مسجده؟", o: ["القصواء", "العضباء", "الجدعاء", "الورقاء"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "في أي سنة هجرية وقعت حادثة صلح الحديبية المباركة؟", o: ["السنة الرابعة", "السنة الخامسة", "السنة السادسة", "السنة السابعة"], a: 2, d: "مستوى صعب", c: "diff-hard" },
+            { q: "من هو الصحابي الذي نام في فراش النبي ليلة الهجرة ليرد الأمانات؟", o: ["أبو بكر الصديق", "علي بن أبي طالب", "عمر بن الخطاب", "عثمان بن عفان"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day4: [
+            { q: "ما هو اسم العام الذي توفي فيه أبو طالب والسيدة خديجة رضي الله عنها؟", o: ["عام الفيل", "عام الحزن", "عام الوفود", "عام الرمادة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "كم كان عمر النبي صلى الله عليه وسلم عندما توفيت والدته آمنة؟", o: ["4 سنوات", "6 سنوات", "8 سنوات", "10 سنوات"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "من هو الصحابي الذي أشار على النبي بحفر الخندق في الغزوة الشهيرة؟", o: ["سلمان الفارسي", "أبو عبيدة بن الجراح", "بلال بن رباح", "خالد بن الوليد"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما اسم المعركة الشهيرة التي ارتدت فيها قبائل العرب بعد وفاة النبي؟", o: ["معارك الردة", "معركة اليرموك", "معركة القادسية", "معركة نهاوند"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "في أي سن توفي الرسول الكريم صلى الله عليه وسلم؟", o: ["60 عاماً", "63 عاماً", "65 عاماً", "70 عاماً"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    hadith: {
+        day3: [
+            { q: "كم عدد الكتب التي تتكون منها المجموعات الشهيرة بـ (الكتب الستة) في السنة؟", o: ["4 كتب", "5 كتب", "6 كتب", "7 كتب"], a: 2, d: "مستوى سهل", c: "diff-easy" },
+            { q: "من هي الصحابية الجليلة من أمهات المؤمنين الأكثر رواية للحديث الشريف؟", o: ["خديجة بنت خويلد", "عائشة بنت أبي بكر", "حفصة بنت عمر", "أم سلمة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما اسم كتاب الحديث الشهير الذي صنفه الإمام مالك بن أنس في المدينة؟", o: ["الموطأ", "المسند", "السنن", "الجامع"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما المقصود بـ (سند الحديث) في المعجم الاصطلاحي لعلماء الحديث؟", o: ["متن الحديث وسياقه", "سلسلة الرجال الموصلة للمتن", "درجة صحة الحديث", "شرح الكلمات الغامضة"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما الاسم العلمي الشهير والمعتمد لتفسير الإمام الحافظ ابن كثير؟", o: ["تفسير الجلالين", "تفسير القرآن العظيم", "جامع البيان", "فتح القدير"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day4: [
+            { q: "أكمل الحديث الشريف التالي: (الطهور شطر...)", o: ["الإيمان", "الصلاة", "العبادة", "الدين"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الحديث الذي أضيف إلى الصحابي من قوله أو فعله دون رفعه للنبي؟", o: ["الحديث المرفوع", "الحديث الموقوف", "الحديث المقطوع", "الحديث المرسل"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "من هو المصنف والمؤلف لصاحب كتاب (الجامع الصحيح) الملقب بصحيح مسلم؟", o: ["مسلم بن الحجاج", "محمد بن إسماعيل", "أبو داود السجستاني", "النسائي"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما هو الساقط من الحديث المرسل الذي يجعله في أقسام الحديث الضعيف؟", o: ["التابعي", "الصحابي", "شيخ المصنف", "كل الرواة"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما الاسم العلمي الشهير والمعتمد لتفسير الإمام الطبري الكافي؟", o: ["أنوار التنزيل", "جامع البيان عن تأويل آي القرآن", "تفسير القرآن العظيم", "الكشاف"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    general: {
+        day3: [
+            { q: "ما هو الشيء الذي يملك عيناً واحدة ومستديرة ولكنه لا يرى بها شيئاً؟", o: ["الإبرة", "الإعصار", "الخاتم", "النظارة"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو أضخم وأكبر المحيطات المائية الموجودة على سطح الأرض؟", o: ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد"], a: 2, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو العضو الداخلي في جسم الإنسان الذي يقوم بتنقية الدم من السموم؟", o: ["القلب", "الرئتان", "الكبد", "المعدة"], a: 2, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "يتحرك دائماً حولك ولكنه لا يُرى، وإن توقف تماماً انقطعت الأنفاس، فمن هو؟", o: ["الكهرباء", "الهواء", "الماء", "الجاذبية"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "خمسة أعداد متتالية موجودة في جدول الحساب إذا جمعتها معاً كان الناتج 100، ما هو العدد الأوسط بينها؟", o: ["15", "20", "25", "30"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ],
+        day4: [
+            { q: "ما هو الشيء الذي يملك أرجل كثيرة مستقيمة ولكنه لا يستطيع السير بها？", o: ["الكرسي", "الطاولة", "السرير", "الملقط"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو المعدن السائل الوحيد في الطبيعة عند درجة الحرارة العادية؟", o: ["الحديد", "الزئبق", "النحاس", "الألومنيوم"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي عاصمة دولة جمهورية مصر العربية؟", o: ["الإسكندرية", "القاهرة", "الجيزة", "الأقصر"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "شيء يسير بلا رجلين ولا يدخل إلا بالأذنين، وينقل الأخبار، فمن أنا؟", o: ["الخطاب", "الصوت", "الهاتف", "التلفاز"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "إذا كان عمر أحمد قبل 3 سنوات هو ضعف عمر خالد، وعمر أحمد الآن 15 سنة، كم عمر خالد الآن؟", o: ["6 سنوات", "9 سنوات", "12 سنة", "15 سنة"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    }
+};
+
+
+// دمج الجزء الثاني بداخل قاعدة البيانات الأساسية برمجياً فوراً
+Object.keys(quizDatabaseDays3And4).forEach(cat => {
+    Object.assign(quizDatabase[cat], quizDatabaseDays3And4[cat]);
+});
+
+
+// ==============================================
+// بنك الأسئلة - اليوم الخامس
+// ==============================================
+const quizDatabaseDay5 = {
+    quran: {
+        day5: [
+            { q: "ما هي أعظم آية في القرآن الكريم وردت في سورة البقرة؟", o: ["آية الدين", "آية الكرسي", "آية الربا", "الآية الأخيرة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "بأي اسم تُعرف السورتان: (الفلق والناس) مجتمعتين؟", o: ["الزهراوان", "المعوذتان", "الشيخان", "الآيتان"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي السورة التي سُميت باسم يطلق على جماعة من الملائكة الأبرار؟", o: ["سورة الصافات", "سورة الجن", "سورة الناس", "سورة الأنبياء"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "في أي سورة ذُكرت قصة طالوت وجالوت ونهر الابتلاء؟", o: ["سورة آل عمران", "سورة البقرة", "سورة المائدة", "سورة الأعراف"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما هي السورة التي تُسمى بسورة الفاضحة لأنها كشفت أسرار المنافقين؟", o: ["سورة التوبة", "سورة الأحزاب", "سورة المنافقون", "سورة الحجرات"], a: 0, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    seerah: {
+        day5: [
+            { q: "ما اسم جد النبي صلى الله عليه وسلم الذي كفله بعد وفاة أمه؟", o: ["أبو طالب", "عبد المطلب", "العباس", "حمزة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هي القبيلة العربية العريقة التي ينتمي إليها الرسول صلى الله عليه وسلم؟", o: ["قبيلة ثقيف", "قبيلة قريش", "قبيلة هوازن", "قبيلة الأوس"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو اسم الحجة الوحيدة التي حجها الرسول في حياته؟", o: ["حجة الوداع", "حجة الإسلام", "حجة البلاغ", "حجة التتمام"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "من هو الصحابي الذي قاد جيش المسلمين في معركة مؤتة واستشهد فقطعت يداه؟", o: ["جعفر بن أبي طالب", "زيد بن حارثة", "عبد الله بن رواحة", "خالد بن الوليد"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "في أي سنة هجرية تم فتح مكة المكرمة ودخول الناس في دين الله أفواجاً؟", o: ["السنة السادسة", "السنة السابعة", "السنة الثامنة", "السنة التاسعة"], a: 2, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    hadith: {
+        day5: [
+            { q: "أمل الحديث الشريف التالي: (الدين...)", o: ["المعاملة", "النصيحة", "الخلق", "العبادة"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو اللفظ المعبر عن متن الحديث الشريف؟", o: ["سلسلة الرواة", "نص الحديث القولي أو الفعلي", "درجة قبول الحديث", "اسم الصحابي فقط"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو أضخم مسند ومصنف مرجعي في كتب السنة رتب حسب الصحابة؟", o: ["مسند الإمام أحمد", "صحيح البخاري", "سنن ابن ماجه", "موطأ مالك"], a: 0, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "ما معنى الحديث (المرفوع) في الاصطلاح الحديثي الدقيق؟", o: ["ما أضيف إلى النبي صلى الله عليه وسلم خاصة", "ما قاله التابعي", "الحديث ذو السند العالي", "المقبول دون شروط"], a: 0, d: "مستوى صعب", c: "diff-hard" },
+            { q: "ما هو الكتاب الشهير في التفسير الذي ألفه جلال الدين المحلي وجلال الدين السيوطي؟", o: ["تفسير الكشاف", "تفسير الجلالين", "تفسير الطبري", "تفسير البيضاوي"], a: 1, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    },
+
+    general: {
+        day5: [
+            { q: "ما هي كبرى القارات العالمية من حيث المساحة الجغرافية وعدد السكان؟", o: ["قارة إفريقيا", "قارة آسيا", "قارة أوروبا", "قارة أمريكا الشمالية"], a: 1, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الشيء الذي تملكه أنت لوحدك ولكن يستخدمه الآخرون أكثر منك بكثير؟", o: ["اسمك", "هاتفك", "مالك", "سيارتك"], a: 0, d: "مستوى سهل", c: "diff-easy" },
+            { q: "ما هو الطائر الوحيد الذي يمتلك القدرة الفريدة على الطيران للخلف؟", o: ["الهدهد", "الطنان", "الصقر", "البومة"], a: 1, d: "مستوى متوسط", c: "diff-medium" },
+            { q: "أنا ابن الماء وإن تركوني في الماء مت وتلاشيت فمن أنا؟", o: ["السمك", "الثلج", "السكر", "الملح"], a: 1, d: "مستوى صعب", c: "diff-hard" },
+            { q: "صندوق يحتوي على 3 صناديق، وكل صندوق يحتوي على صندوقين، كم عدد الصناديق الكلي؟", o: ["6 صناديق", "8 صناديق", "10 صناديق", "12 صندوقاً"], a: 2, d: "مستوى صعب", c: "diff-hard" }
+        ]
+    }
+};
+
+
+// دمج بنك اليوم الخامس داخل قاعدة البيانات
+Object.keys(quizDatabaseDay5).forEach(cat => {
+    Object.assign(quizDatabase[cat], quizDatabaseDay5[cat]);
+});
+// ==============================================
+// نظام تشغيل المسابقة
+// ==============================================
+const quizApp = {
+    currentQuestions: [],
+    currentIndex: 0,
+    score: 0,
+    timerInterval: null,
+    timeLeft: 20,
+    hasAnswered: false,
+
+    init() {
+        const savedHigh = localStorage.getItem('quiz_high_score') || 0;
+        document.getElementById('quiz-high-score').innerText = savedHigh;
+    },
+
+    getCurrentDayNumber() {
+        const today = new Date();
+        const dateSeed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+        return (dateSeed % 5) + 1;
+    },
+
+    getCurrentDayQuestions(category) {
+        const currentDayNum = this.getCurrentDayNumber();
+        const dayKey = 'day' + currentDayNum;
+        return quizDatabase[category][dayKey];
+    },
+
+    startCategory(category) {
+        document.getElementById('quiz-cats-menu').classList.add('quiz-zone-hidden');
+        document.getElementById('quiz-game-zone').classList.remove('quiz-zone-hidden');
+        document.getElementById('quiz-result-zone').classList.add('quiz-zone-hidden');
+
+        this.currentQuestions = this.getCurrentDayQuestions(category);
+        this.currentIndex = 0;
+        this.score = 0;
+        this.showQuestion();
+    },
+
+    showQuestion() {
+        this.hasAnswered = false;
+        document.getElementById('quiz-next-btn').disabled = true;
+        clearInterval(this.timerInterval);
+
+        const currentQ = this.currentQuestions[this.currentIndex];
+        const textProgress = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"];
+
+        document.getElementById('quiz-progress-text').innerText =
+            `السؤال ${textProgress[this.currentIndex]} من 5`;
+
+        const diffTag = document.getElementById('quiz-difficulty-tag');
+        diffTag.innerText = currentQ.d;
+        diffTag.className = `diff-tag ${currentQ.c}`;
+
+        document.getElementById('quiz-question-text').innerText = currentQ.q;
+
+        const optionsContainer = document.getElementById('quiz-options-container');
+        optionsContainer.innerHTML = '';
+
+        currentQ.o.forEach((option, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt-btn';
+            btn.innerText = option;
+            btn.onclick = () => this.handleAnswer(idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+
+        this.startTimer();
+    },
+
+    startTimer() {
+        clearInterval(this.timerInterval);
+
+        const currentQ = this.currentQuestions[this.currentIndex];
+
+        if (currentQ.d === "مستوى سهل" || currentQ.d === "مستوى صعب") {
+            this.timeLeft = 25;
+        } else {
+            this.timeLeft = 20;
+        }
+
+        const timerBox = document.getElementById('quiz-timer-box');
+        timerBox.innerText = this.timeLeft;
+        timerBox.classList.remove('time-warning');
+
+        this.timerInterval = setInterval(() => {
+            this.timeLeft--;
+            timerBox.innerText = this.timeLeft;
+
+            if (this.timeLeft <= 5) {
+                timerBox.classList.add('time-warning');
+            }
+
+            if (this.timeLeft <= 0) {
+                clearInterval(this.timerInterval);
+                this.revealCorrectAnswer();
+            }
+        }, 1000);
+    }
+};
+
+
+// ==============================================
+// تصحيح الإجابات وحساب النتيجة
+// ==============================================
+Object.assign(quizApp, {
+    handleAnswer(selectedIndex, clickedButton) {
+        if (this.hasAnswered) return;
+
+        this.hasAnswered = true;
+        clearInterval(this.timerInterval);
+
+        const currentQ = this.currentQuestions[this.currentIndex];
+        const allButtons = document.querySelectorAll('.quiz-opt-btn');
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === currentQ.a) {
+            this.score++;
+            clickedButton.classList.add('correct-glow');
+        } else {
+            clickedButton.classList.add('wrong-glow');
+            allButtons[currentQ.a].classList.add('correct-glow');
+        }
+
+        document.getElementById('quiz-next-btn').disabled = false;
+    },
+
+    revealCorrectAnswer() {
+        this.hasAnswered = true;
+
+        const currentQ = this.currentQuestions[this.currentIndex];
+        const allButtons = document.querySelectorAll('.quiz-opt-btn');
+
+        allButtons.forEach(btn => btn.disabled = true);
+        allButtons[currentQ.a].classList.add('correct-glow');
+
+        document.getElementById('quiz-next-btn').disabled = false;
+    },
+
+    nextQuestion() {
+        this.currentIndex++;
+
+        if (this.currentIndex < 5) {
+            this.showQuestion();
+        } else {
+            this.endQuiz();
+        }
+    },
+
+    endQuiz() {
+        document.getElementById('quiz-game-zone').classList.add('quiz-zone-hidden');
+        document.getElementById('quiz-result-zone').classList.remove('quiz-zone-hidden');
+        document.getElementById('quiz-final-score').innerText = this.score;
+
+        const currentHigh = parseInt(localStorage.getItem('quiz_high_score') || 0);
+
+        if (this.score > currentHigh) {
+            localStorage.setItem('quiz_high_score', this.score);
+            document.getElementById('quiz-high-score').innerText = this.score;
+        }
+
+        let feedback = "";
+
+        if (this.score === 5) {
+            feedback = "🥇 تحصيل معرفي استثنائي، وإجابات متكاملة سديدة.";
+        } else if (this.score >= 3) {
+            feedback = "✨ مبارك، رصيدك المعرفي متميز ومبشر للغاية.";
+        } else {
+            feedback = "📚 محاولة مقدرة، نسأل الله لك التوفيق والزيادة في قابل الأيام.";
+        }
+
+        document.getElementById('quiz-feedback-msg').innerText = feedback;
+    },
+
+    resetToMain() {
+        document.getElementById('quiz-result-zone').classList.add('quiz-zone-hidden');
+        document.getElementById('quiz-cats-menu').classList.remove('quiz-zone-hidden');
+    },
+
+    clearAllData() {
+        if (confirm("هل أنت متأكد من رغبتك في إعادة تعيين كافة البيانات وحذف أعلى نتيجة مسجلة؟")) {
+            localStorage.removeItem('quiz_high_score');
+            document.getElementById('quiz-high-score').innerText = "0";
+            this.resetToMain();
+            alert("تمت إعادة تعيين كافة المستويات بنجاح.");
+        }
+    }
+});
+
+
+// تشغيل المسابقة
+quizApp.init();
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateLanguage(currentLang);
+});
+
+
+// ==============================================
+// بيانات ترجمة الموقع
+// ==============================================
+const translationData = {
+    "inherit-title": {
+        en: "Comprehensive Inheritance Calculator",
+        fr: "Calculateur Global d'Héritage"
+    },
+    "inherit-sub": {
+        en: "To solve complex issues, you must consult a specialized scholar",
+        fr: "Pour résoudre les questions complexes, vous devez consulter un savant spécialisé"
+    },
+    "label-estate": {
+        en: "Net Estate Value After Debts and Wills",
+        fr: "Valeur Nette de la Succession après Dettes et Testaments"
+    },
+    "sec-title-1": {
+        en: "Spouses and Ancestors",
+        fr: "Conjoints et Ascendants"
+    },
+    "label-husband": { en: "Husband", fr: "Époux" },
+    "label-wife": { en: "Wife", fr: "Épouse" },
+    "label-father": { en: "Father", fr: "Père" },
+    "label-mother": { en: "Mother", fr: "Mère" },
+    "label-g-father": { en: "Grandfather", fr: "Grand-père" },
+    "label-gm-mother": { en: "Maternal Grandmother", fr: "Grand-mère Maternelle" },
+    "label-gf-mother": { en: "Paternal Grandmother", fr: "Grand-mère Paternelle" },
+
+    "sec-title-2": {
+        en: "Descendants",
+        fr: "Descendants"
+    },
+    "label-son": { en: "Son", fr: "Fils" },
+    "label-daughter": { en: "Daughter", fr: "Fille" },
+    "label-son-son": { en: "Son's Son", fr: "Fils du Fils" },
+    "label-son-daughter": { en: "Son's Daughter", fr: "Fille du Fils" },
+
+    "sec-title-3": {
+        en: "Collaterals - Brothers and Sisters",
+        fr: "Collatéraux - Frères et Sœurs"
+    },
+    "label-b-full": { en: "Full Brother", fr: "Frère Germain" },
+    "label-s-full": { en: "Full Sister", fr: "Sœur Germaine" },
+    "label-b-father": { en: "Paternal Brother", fr: "Frère Consanguin" },
+    "label-s-father": { en: "Paternal Sister", fr: "Sœur Consanguine" },
+    "label-b-mother": { en: "Maternal Brother", fr: "Frère Utérin" },
+    "label-s-mother": { en: "Maternal Sister", fr: "Sœur Utérine" },
+
+    "sec-title-4": {
+        en: "Residuaries (Asabah)",
+        fr: "Agnats (Asabah)"
+    },
+    "label-u-full": { en: "Paternal Uncle", fr: "Oncle Paternel" },
+    "label-u-son": { en: "Paternal Uncle's Son", fr: "Fils de l'Oncle Paternel" },
+
+    "calc-btn": {
+        en: "Calculate Shares Now",
+        fr: "Calculer les Parts Maintenant"
+    },
+    "result-title": {
+        en: "Distribution Result",
+        fr: "Résultat de la Distribution"
+    },
+    "note-text": {
+        en: "* The program follows the majority view. For anomalous issues, consult the Fatwa Council",
+        fr: "* Le programme suit l'avis de la majorité. Pour les cas complexes, consultez le Conseil de la Fatwa"
+    },
+
+    "zakat-title": {
+        en: "Zakat Calculator",
+        fr: "Calculateur de Zakat"
+    },
+    "zakat-subtitle": {
+        en: "Purification and growth of your wealth",
+        fr: "Purification et croissance de vos biens"
+    },
+    "btn-zakat-money": { en: "Money", fr: "Argent" },
+    "btn-zakat-gold": { en: "Gold", fr: "Or" },
+    "btn-zakat-crops": { en: "Crops & Fruits", fr: "Récoltes & Fruits" },
+    "btn-zakat-trade": { en: "Trade", fr: "Commerce" },
+    "btn-zakat-livestock": { en: "Livestock", fr: "Bétail" },
+    "zakat-result-title": { en: "Result", fr: "Résultat" },
+    "zakat-reset-btn": { en: "New Calculation", fr: "Nouveau Calcul" },
+        // الأذكار والتسبيح
+    "main-card-title": {
+        en: "Perfume Your Mouth with the Remembrance of Allah",
+        fr: "Parfumez Votre Bouche avec le Rappel d'Allah"
+    },
+    "tasbihBtn": { en: "Subhan Allah", fr: "Subhan Allah" },
+    "shareMainZekrBtn": { en: "🔗 Share Current Dhikr", fr: "🔗 Partager le Dhikr Actuel" },
+    "addZekrBtn": { en: "➕ Add Custom Dhikr", fr: "➕ Ajouter un Dhikr" },
+    "favZekrBtn": { en: "⭐ My Favorite Dhikr", fr: "⭐ Mes Dhikrs Favoris" },
+    "resetBtn": { en: "🗑️ Reset and Reinitialize Data", fr: "🗑️ Réinitialiser les Données" },
+    "fav-card-title": { en: "Keep Your Heart with Allah", fr: "Gardez Votre Cœur avec Allah" },
+    "favTasbihBtn": { en: "My Favorite Dhikr", fr: "Mon Dhikr Favori" },
+    "shareFavZekrBtn": { en: "🔗 Share This Dhikr", fr: "🔗 Partager ce Dhikr" },
+    "favResetBtn": { en: "🔄 Reset This Dhikr Counter", fr: "🔄 Réinitialiser ce Compteur" },
+    "backToMainBtn": { en: "📋 Return to Main List", fr: "📋 Retour à la Liste Principale" },
+
+    // المسابقة اليومية
+    "quiz-main-title": { en: "Daily Quiz Challenge", fr: "Défi Quiz Quotidien" },
+    "quiz-high-score-label": { en: "Highest Score Recorded: ", fr: "Meilleur Score Enregistré: " },
+    "btn-quiz-quran": { en: "Holy Quran Questions", fr: "Questions sur le Saint Coran" },
+    "btn-quiz-seerah": { en: "Prophetic Biography", fr: "Biographie Prophétique" },
+    "btn-quiz-hadith": { en: "Hadith and Tafsir Sciences", fr: "Sciences du Hadith et Tafsir" },
+    "btn-quiz-general": { en: "IQ and General Aptitude Test", fr: "Test d'IQ et Aptitudes Générales" },
+    "quiz-progress-text": { en: "Question 1 of 5", fr: "Question 1 sur 5" },
+    "quiz-question-text": { en: "Question text here?", fr: "Texte de la question ici?" },
+    "quiz-next-btn": { en: "Move to Next Question", fr: "Passer à la Question Suivante" },
+    "quiz-result-title": { en: "🎯 Daily Challenge Completed", fr: "🎯 Défi Quotidien Terminé" },
+    "quiz-result-score": { en: "Your Final Score: ", fr: "Votre Score Final: " },
+    "quiz-reset-main-btn": { en: "Return to Main Menu", fr: "Retour au Menu Principal" },
+    "quiz-clear-data-btn": { en: "Reset All Data and Levels", fr: "Réinitialiser Toutes les Données et Niveaux" },
+
+    // رسالة الترحيب والكروت الأربعة
+    "tools-welcome-kicker": {
+        en: "Welcome to Al-Athar",
+        fr: "Bienvenue sur Al-Athar"
+    },
+    "tools-welcome-title": {
+        en: "Your journey starts here",
+        fr: "Votre parcours commence ici"
+    },
+    "tools-welcome-desc": {
+        en: "Useful tools bringing together knowledge, remembrance, and interaction. Choose what you need and jump straight in.",
+        fr: "Des outils utiles réunissant savoir, évocation et interaction. Choisissez ce dont vous avez besoin et accédez-y directement."
+    },
+    "shortcut-inherit-title": {
+        en: "Inheritance Calculator",
+        fr: "Calculateur d'héritage"
+    },
+    "shortcut-inherit-desc": {
+        en: "Calculate heirs' shares with ease",
+        fr: "Calculez facilement les parts des héritiers"
+    },
+    "shortcut-zakat-title": {
+        en: "Zakat Calculator",
+        fr: "Calculateur de zakat"
+    },
+    "shortcut-zakat-desc": {
+        en: "Calculate zakat on your wealth",
+        fr: "Calculez la zakat de vos biens"
+    },
+    "shortcut-dhikr-title": {
+        en: "Dhikr & Tasbeeh",
+        fr: "Dhikr et Tasbih"
+    },
+    "shortcut-dhikr-desc": {
+        en: "Remember Allah and track your count",
+        fr: "Évoquez Allah et suivez votre décompte"
+    },
+    "shortcut-quiz-title": {
+        en: "Daily Quiz",
+        fr: "Quiz quotidien"
+    },
+    "shortcut-quiz-desc": {
+        en: "Test your knowledge every day",
+        fr: "Testez vos connaissances chaque jour"
+    }
+};
+
+
+// ==============================================
+// نظام اللغات
+// ==============================================
+const langOrder = { ar: "en", en: "fr", fr: "ar" };
+const labelTxt = { ar: "English", en: "Français", fr: "العربية" };
+let currentLang = "ar";
+
+function updateLanguage(lang) {
+
+    document.documentElement.dir = lang === 'ar' ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
+    currentLang = lang;
+
+    Object.keys(translationData).forEach(id => {
+        const element = document.getElementById(id);
+        if (!element) return;
+
+        if (!element.getAttribute('data-ar-content')) {
+            if (id === "quiz-high-score-label") {
+                element.setAttribute('data-ar-content', "أعلى نتيجة مسجلة: ");
+            } else if (id === "quiz-result-score") {
+                element.setAttribute('data-ar-content', "حصيلتك النهائية: ");
+            } else {
+                element.setAttribute('data-ar-content', element.innerText.trim());
+            }
+        }
+
+        if (lang === 'ar') {
+            if (id === "quiz-high-score-label" || id === "quiz-result-score") {
+                const spanEl = element.querySelector('span');
+                element.innerHTML = element.getAttribute('data-ar-content');
+                if (spanEl) element.appendChild(spanEl);
+            } else {
+                element.innerText = element.getAttribute('data-ar-content');
+            }
+        } else if (translationData[id] && translationData[id][lang]) {
+            if (id === "quiz-high-score-label" || id === "quiz-result-score") {
+                const spanEl = element.querySelector('span');
+                element.innerHTML = translationData[id][lang];
+                if (spanEl) element.appendChild(spanEl);
+            } else {
+                element.innerText = translationData[id][lang];
+            }
+        }
+    });
+
+    // تحديث اتجاه النص داخل الموقع حسب اللغة
+    document.documentElement.dir = lang === 'ar' ? "rtl" : "ltr";
+
+    const langTextEl = document.getElementById("customLangText");
+    if (langTextEl) {
+        langTextEl.innerText = labelTxt[lang];
+    }
+
+    try {
+        localStorage.setItem("appCurrentLang", lang);
+    } catch (error) {}
+}
+
+
+// التبديل الدوري القديم إن احتجته في أي مكان آخر
+function rotateLanguage() {
+    const nextLang = langOrder[currentLang] || "ar";
+    updateLanguage(nextLang);
+}
+
+
+// ==============================================
+// قائمة اختيار اللغة
+// ==============================================
+function toggleLanguageMenu() {
+    const menu = document.getElementById("languageMenu");
+    if (!menu) return;
+
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function selectSiteLanguage(lang) {
+    if (!["ar", "en", "fr"].includes(lang)) return;
+
+    updateLanguage(lang);
+
+    const menu = document.getElementById("languageMenu");
+    if (menu) menu.style.display = "none";
+}
+
+
+// إغلاق القائمة عند الضغط خارجها
+document.addEventListener("click", function(event) {
+    const wrapper = document.getElementById("customLangWrapper");
+    const menu = document.getElementById("languageMenu");
+
+    if (wrapper && menu && !wrapper.contains(event.target)) {
+        menu.style.display = "none";
+    }
+});
+
+
+// استرجاع اللغة المحفوظة عند فتح الموقع
+document.addEventListener("DOMContentLoaded", () => {
+    let savedLang = "ar";
+
+    try {
+        savedLang = localStorage.getItem("appCurrentLang") || "ar";
+    } catch (error) {}
+
+    updateLanguage(savedLang);
+});
+
+</script>
+<script>
+// ==============================================
+// نظام عرض أداة واحدة وإخفاء باقي الأدوات
+// ==============================================
+
+(function () {
+
+    const toolIds = [
+        'inheritance-section',
+        'zakat-section',
+        'zekr',
+        'comp'
+    ];
+
+    const home = document.querySelector('.tools-intro-section');
+    const backButton = document.getElementById('toolsBackBtn');
+    const divider = document.getElementById('zakat-divider');
+
+    // فتح الأداة المختارة
+    window.openTool = function (toolId) {
+
+        const selectedTool = document.getElementById(toolId);
+
+        if (!selectedTool || !toolIds.includes(toolId)) return;
+
+        // إخفاء الترحيب والكروت
+        if (home) {
+            home.style.display = 'none';
+        }
+
+        // إخفاء جميع الأدوات
+        toolIds.forEach(id => {
+            const tool = document.getElementById(id);
+
+            if (tool) {
+                tool.classList.remove('is-active');
+            }
+        });
+
+        // إظهار الأداة المختارة فقط
+        selectedTool.classList.add('is-active');
+
+        // إظهار الفاصل مع الزكاة فقط
+        if (divider) {
+            divider.classList.toggle(
+                'is-active',
+                toolId === 'zakat-section'
+            );
+        }
+
+        // إظهار زر العودة
+        if (backButton) {
+            backButton.style.display = 'flex';
+        }
+
+        // الانتقال للأداة
+        selectedTool.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    };
+
+
+    // العودة إلى الصفحة الرئيسية للأدوات
+    window.showToolsHome = function () {
+
+        // إخفاء الأدوات الأربعة
+        toolIds.forEach(id => {
+            const tool = document.getElementById(id);
+
+            if (tool) {
+                tool.classList.remove('is-active');
+            }
+        });
+
+        // إخفاء الفاصل
+        if (divider) {
+            divider.classList.remove('is-active');
+        }
+
+        // إظهار الترحيب والكروت
+        if (home) {
+            home.style.display = '';
+        }
+
+        // إخفاء زر العودة
+        if (backButton) {
+            backButton.style.display = 'none';
+        }
+
+        // العودة لأعلى الصفحة
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    };
+
+
+    // ربط الكروت بفتح الأدوات
+    document.querySelectorAll('.tool-shortcut').forEach(card => {
+
+        card.addEventListener('click', function (event) {
+
+            event.preventDefault();
+
+            const targetId = this.getAttribute('href')
+                .replace('#', '');
+
+            window.openTool(targetId);
+        });
+
+    });
+
+})();
+</script>
+
+<script src="js/zaka.js" defer></script>
+<script src="js/bootstrap.bundle.min.js" defer></script>
+
+
+</body>
+</html>

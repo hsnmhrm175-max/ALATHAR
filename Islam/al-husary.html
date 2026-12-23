@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7403580838932330">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- العناوين والوصف الأساسي للسيو لجوجل -->
+
+<title>المصحف المعلم محمود خليل الحصري | تحفيظ القرآن الكريم والتجويد</title>
+
+<meta name="description" content="استمع إلى المصحف المعلم بصوت الشيخ محمود خليل الحصري، وتعلّم قراءة القرآن الكريم وحفظه بالتكرار، مع إتقان أحكام التجويد ومخارج الحروف وتحسين التلاوة.">
+
+
+
+
+    <link rel="stylesheet" href="css/all.min.css">
+   <link rel="stylesheet" href="css/bootstrap.min.css">
+   <link rel="stylesheet" href="css/hosary.css">
+
+</head>
+<body class="bg-dark">
+
+<div class=" text-center ">
+<img src="img/Screenshot_٢٠٢٦٠٦١١-١٩٤٠١٥~2.png" alt=""  class="hosary rounded-4 mt-5 mb-3" >
+</div>
+<div class="container text-center mt-5 ">
+<h1 class=" btn-title mb-5">شيخ المقارئ العالمية</h1>
+<div class="btn-gold-frame mb-5" id="btn">
+  
+
+ 
+  
+
+
+
+<link rel="stylesheet" href="husary-style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="husary-wrap">
+
+  <!-- كارت الشيخ -->
+  <div class="sheikh-card">
+    <i class="fa-solid fa-mosque sheikh-icon"></i>
+    <div class="sheikh-info">
+      <h3>الشيخ محمود خليل الحصري</h3>
+      <p>رحمه الله</p>
+    </div>
+  </div>
+
+
+</div>
+
+
+   
+
+        <!-- خانة البحث المودرن الذكية عن السور -->
+        <div class="search-container mb-4">
+            <div class="search-box-wrapper">
+                <input type="text" id="surahSearch" placeholder="ابحث عن اسم السورة الآن..." oninput="searchSurah()">
+                <span class="search-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FEDB37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+            </div>
+        </div>
+
+        <div class="surahs">
+            <div class="surah-page">
+                <div class="surah-list" id="surahList">
+                    <!-- السور هتتحط هنا بالـ JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التحكم المودرن المطور كلياً - بطاقة تشغيل عائمة زجاجية حديثة ومبتكرة -->
+        <div id="playerBar" class="modern-player-card">
+            <!-- الأيقونة الدائرية النابضة -->
+            <div class="modern-avatar-wrapper" id="modernAvatar">📖</div>
+            
+            <!-- معلومات السورة المشتغلة حالياً والعداد الزمني -->
+            <div class="modern-player-info">
+                <div id="nowPlaying" class="modern-player-title">جاري تشغيل السورة</div>
+                <div class="modern-player-time">
+                    <span id="currentTimeDisplay">00:00</span>
+                    <span style="color: rgba(255,255,255,0.3); margin: 0 3px;">/</span>
+                    <span id="totalTimeDisplay">00:00</span>
+                </div>
+            </div>
+            
+            <!-- أزرار التحكم المصغرة للمشغل المودرن -->
+            <div class="modern-player-controls">
+                <!-- زر السورة السابقة -->
+                <button class="modern-ctrl-btn" onclick="window.prevSurah()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                
+                <!-- زر التشغيل والإيقاف المؤقت الرئيسي -->
+                <button class="modern-ctrl-btn main-play" onclick="window.togglePlay()">
+                    <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                
+                <!-- زر السورة التالية -->
+                <button class="modern-ctrl-btn" onclick="window.nextSurah()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z"/></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="quranPlayer"></audio>
+
+
+<div id="customLangWrapper" style="position:fixed; bottom:16px; left:16px; z-index:99999999;">
+
+    <button type="button" id="customLangBtn"
+        onclick="toggleLanguageMenu()"
+        style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:48px;
+        height:48px;
+        padding:0;
+        background:linear-gradient(135deg, rgba(15,35,80,.95), rgba(10,22,52,.98));
+        border:1.5px solid rgba(212,175,55,.65);
+        border-radius:50%;
+        color:#f6d574;
+        cursor:pointer;
+        box-shadow:0 10px 28px rgba(8,18,45,.45);
+        backdrop-filter:blur(16px);
+        -webkit-backdrop-filter:blur(16px);
+        transition:all .3s ease;
+        "
+        onmouseover="this.style.transform='translateY(-4px) scale(1.06)'; this.style.background='linear-gradient(135deg,#d4af37,#f3d06b)'; this.style.color='#0a1634'; this.querySelector('.globe-svg').style.transform='rotate(180deg)';"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.background='linear-gradient(135deg,rgba(15,35,80,.95),rgba(10,22,52,.98))'; this.style.color='#f6d574'; this.querySelector('.globe-svg').style.transform='rotate(0deg)';">
+
+        <svg class="globe-svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"
+            style="width:23px;height:23px;transition:transform .6s ease;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+    </button>
+
+    <!-- قائمة اختيار اللغة -->
+    <div id="languageMenu" style="
+        display:none;
+        position:absolute;
+        bottom:60px;
+        left:0;
+        width:165px;
+        padding:7px;
+        background:linear-gradient(145deg,#142344,#0a1634);
+        border:1px solid rgba(212,175,55,.65);
+        border-radius:14px;
+        box-shadow:0 12px 30px rgba(0,0,0,.4);
+        direction:rtl;
+    ">
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('ar')">
+            <span class="lang-name">العربية</span>
+            <span class="lang-code">AR</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('en')">
+            <span class="lang-name">English</span>
+            <span class="lang-code">EN</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('fr')">
+            <span class="lang-name">Français</span>
+            <span class="lang-code">FR</span>
+        </button>
+
+    </div>
+</div>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+/* قائمة اللغات - Compact Premium Design */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+/* أزرار اللغات */
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* اسم اللغة */
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* اختصار اللغة */
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+/* تأثير المرور */
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+/* الخط الأميري لقائمة اللغات */
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* اختصارات اللغات تظل عصرية */
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+</style>
+
+<script>
+let cyberBeastIndex = 0;
+const cyberBeastTotalSlides = 6;
+let cyberSliderTimer;
+
+function updateCyberBeastSlider() {
+    const track = document.getElementById('cyber-beast-track');
+    const dots = document.querySelectorAll('.cyber-beast-dot');
+    
+    let movePercentage = cyberBeastIndex * (100 / cyberBeastTotalSlides);
+    track.style.transform = `translateX(${movePercentage}%)`;
+    
+    dots.forEach((dot, idx) => {
+        if (idx === cyberBeastIndex) {
+            dot.classList.add('cyber-beast-dot-active');
+        } else {
+            dot.classList.remove('cyber-beast-dot-active');
+        }
+    });
+}
+
+function cyberBeastMove(direction) {
+    cyberBeastIndex += direction;
+    
+    if (cyberBeastIndex >= cyberBeastTotalSlides) {
+        cyberBeastIndex = 0;
+    } else if (cyberBeastIndex < 0) {
+        cyberBeastIndex = cyberBeastTotalSlides - 1;
+    }
+    updateCyberBeastSlider();
+}
+
+function cyberBeastGo(index) {
+    cyberBeastIndex = index;
+    updateCyberBeastSlider();
+}
+
+// دالة تشغيل التصفح التلقائي كل 5 ثوانٍ بدقة
+function startCyberAutoPlay() {
+    cyberSliderTimer = setInterval(() => {
+        cyberBeastMove(1);
+    }, 4000);
+}
+
+// دالة إيقاف التصفح التلقائي عند فحص العميل للمنتج بالماوس
+function stopCyberAutoPlay() {
+    clearInterval(cyberSliderTimer);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    startCyberAutoPlay();
+    
+    // إيقاف الحركة ذكياً عند معاينة العميل وإعادتها عند الخروج لراحة ممتازة
+    const container = document.querySelector('.cyber-beast-container');
+    if (container) {
+        container.addEventListener('mouseenter', stopCyberAutoPlay);
+        container.addEventListener('mouseleave', startCyberAutoPlay);
+    }
+});
+
+
+const classTranslationData = {
+    ".btn-title": { en: "Global Sheikh of Recitation", fr: "Cheikh des Récitateurs" },
+    ".arrows span:nth-child(2)": { en: "Preview & Download", fr: "Aperçu et téléchargement" },
+
+    ".sheikh-info h3": { en: "Sheikh Al-Hosary", fr: "Cheikh Al-Hosary" },
+    ".sheikh-info p": { en: "May Allah have mercy on him", fr: "Qu'Allah lui fasse miséricorde" },
+
+    // 3. شبكة الإحصائيات (الترتيب التلقائي الصارم)
+    ".stats-grid .stat-card": [
+        {
+            title: { en: "Recorded Recitations", fr: "Récitations Enregistrées" },
+            num: { en: "342 Recitations", fr: "342 Récitations" }
+        },
+        {
+            title: { en: "Monthly Listeners", fr: "Auditeurs Mensuels" },
+            num: { en: "1.2 Million", fr: "1.2 Million" }
+        }
+    ],
+
+    // 4. الأقسام الطويلة للخصائص والرحلات والمكتبة (تترجم تلقائياً حسب ترتيب ظهور الكروت)
+    ".long-content-card": [
+        {
+            badge: { en: "The School of Chanting", fr: "L'École de Récitation" },
+            title: { en: "Technical Characteristics of the Sheikh's Voice", fr: "Caractéristiques Techniques de la Voix du Cheikh" },
+            f1_h5: { en: "1. Strict Adherence to Tajweed Rules", fr: "1. Respect Strict des Règles du Tajweed" },
+            f1_p: { en: "The Sheikh was described as the 'Scale of Reciters,' as he read the Quran with a precise balance where no elongation overshadowed another.", fr: "Le Cheikh a été décrit comme la 'Balance des Récitateurs', car il lisait le Coran avec un équilibre précis." },
+            f2_h5: { en: "2. Explanatory and Soulful Tone", fr: "2. Ton Explicatif et Spirituel" },
+            f2_p: { en: "He possessed a reverent and calm voice that separated verses, giving the listener an opportunity to ponder.", fr: "Il possédait une voix révérencieuse et calme qui séparait les versets, donnant à l'auditeur l'occasion de méditer." }
+        },
+        {
+            badge: { en: "Ambassador of the Quran", fr: "Ambassadeur du Coran" },
+            title: { en: "International Journeys and Spreading Islam's Message", fr: "Voyages Internationaux et Diffusion du Message" },
+            f1_h5: { en: "Journeys across Asia and Africa", fr: "Voyages à travers l'Asie et l'Afrique" },
+            f1_p: { en: "The Sheikh traveled to dozens of countries to recite the Quran in their grand mosques, inspiring many to embrace Islam.", fr: "Le Cheikh a voyagé dans des dizaines de pays pour réciter le Coran, inspirant de nombreuses personnes à embrasser l'Islam." },
+            f2_h5: { en: "Establishing Islamic Centers Abroad", fr: "Fondation de Centres Islamiques à l'Étranger" },
+            f2_p: { en: "He actively guided Muslim communities in Europe and America to establish schools for teaching Tajweed to new generations.", fr: "Il a guided les communautés musulmanes en Europe et en Amérique pour créer des écoles de Tajweed." }
+        },
+        {
+            badge: { en: "The Exclusive Library", fr: "La Bibliothèque Exclusive" },
+            title: { en: "Rare Scientific Publications and Books of the Sheikh", fr: "Publications Scientifiques et Livres Rares du Cheikh" },
+            f1_h5: { en: 'Book: "With the Holy Quran"', fr: 'Livre: "Avec le Saint Coran"' },
+            f1_p: { en: "One of his most famous books where he summarized his lifelong relationship with the Book of Allah, offering golden guidelines.", fr: "L'un de ses livres les plus célèbres où il résume sa relation avec le Livre d'Allah." },
+            f2_h5: { en: 'Book: "Rules of Reciting the Holy Quran"', fr: 'Livre: "Règles de Récitation du Saint Coran"' },
+            f2_p: { en: "A precise reference explaining Tajweed rules and articulation points, still adopted as a core curriculum today.", fr: "Une référence précise expliquant les règles du Tajweed, encore adoptée aujourd'hui." }
+        }
+    ],
+
+    // 5. محطات المسيرة المهنية والجدول الزمني (Timeline)
+    "timeline-badge": { en: "Professional Career", fr: "Carrière Professionnelle" },
+    "timeline-title": { en: "Historical Milestones in Service of Allah's Book", fr: "Jalons Historiques au Service du Livre d'Allah" },
+    ".timeline-step": [
+        { p: { en: "Passed the Egyptian Radio exam and ranked first among all applicants, becoming an official primary reciter.", fr: "A réussi l'examen de la Radio Égyptienne et s'est classé premier parmi tous les candidats." } },
+        { p: { en: "First to call for the establishment of the 'Islamic World Reciters Union' and was elected its president.", fr: "Premier à appeler à la création de l'Union des Récitateurs du Monde Islamique." } },
+        { p: { en: "Appointed as the Sheikh of all Egyptian Recitations, recording the first audio Murattal Quran in Islamic history.", fr: "Nommé Cheikh de toutes les récitations égyptiennes, enregistrant le premier Coran audio de l'histoire." } },
+        { p: { en: "Traveled to London on a scientific mission to review and correct translated and printed copies of the Quran.", fr: "A voyagé à Londres pour réviser et corriger les copies traduites et imprimées du Coran." } },
+        { p: { en: "Achieved an unprecedented milestone as the first reciter to chant the Holy Quran inside the US Congress.", fr: "A atteint un jalon sans précédent en étant le premier récitateur à chanter le Coran au Congrès américain." } }
+    ],
+
+    // 6. كارت تحميل المصحف المعلم والفوتر السفلي
+    ".quran-header span": { en: "The Educational Quran", fr: "Le Coran Éducatif" },
+    ".download-link": { en: "Download Complete Quran", fr: "Télécharger le Coran" },
+    ".copyright-text": { en: "All Rights Reserved © Al-Athar Platform - Sheikh Al-Hosary 2026", fr: "Tous Droits Réservés © Plateforme Al-Athar - Cheikh Al-Hosary 2026" }
+};
+const langOrder = { ar: "en", en: "fr", fr: "ar" };
+const labelTxt = { ar: "English", en: "Français", fr: "العربية" };
+
+function updateLanguage(lang) {
+    // التعديل الجذري: إجبار المتصفح على قلب محاذاة وهيكل الصفحة بالكامل لتبدأ من اليسار (LTR)
+    if (lang === 'ar') {
+        document.documentElement.dir = "rtl";
+        document.documentElement.lang = "ar";
+    } else {
+        document.documentElement.dir = "ltr";
+        document.documentElement.lang = lang;
+    }
+
+    // 1. ترجمة العناصر الفردية المباشرة (العناوين والروابط البسيطة)
+    Object.keys(classTranslationData).forEach(selector => {
+        const data = classTranslationData[selector];
+        if (Array.isArray(data) || selector === "timeline-badge" || selector === "timeline-title") return;
+
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(element => {
+            if (element) {
+                if (!element.getAttribute('data-ar-content')) {
+                    element.setAttribute('data-ar-content', element.innerHTML);
+                }
+                
+                if (lang === 'ar') {
+                    element.innerHTML = element.getAttribute('data-ar-content');
+                } else if (data[lang]) {
+                    element.textContent = data[lang];
+                }
+            }
+        });
+    });
+
+    // 2. ترجمة كروت الإحصائيات (التعداد والمستمعين) تلقائياً حسب ترتيبها
+    const statCards = document.querySelectorAll(".stats-grid .stat-card");
+    statCards.forEach((card, index) => {
+        const cardData = classTranslationData[".stats-grid .stat-card"][index];
+        if (card && cardData) {
+            const titleEl = card.querySelector(".stat-title");
+            const numEl = card.querySelector(".stat-num");
+            if (titleEl && numEl) {
+                if (!titleEl.getAttribute('data-ar-content')) titleEl.setAttribute('data-ar-content', titleEl.textContent);
+                if (!numEl.getAttribute('data-ar-content')) numEl.setAttribute('data-ar-content', numEl.textContent);
+
+                if (lang === 'ar') {
+                    titleEl.textContent = titleEl.getAttribute('data-ar-content');
+                    numEl.textContent = numEl.getAttribute('data-ar-content');
+                } else {
+                    titleEl.textContent = cardData.title[lang];
+                    numEl.textContent = cardData.num[lang];
+                }
+            }
+        }
+    });
+
+    // 3. ترجمة كروت المحتوى الطويل للخصائص والرحلات والمكتبة (إصلاح شامل وثابت وثقة 100%)
+    const longCards = document.querySelectorAll(".long-content-card");
+    longCards.forEach((card, index) => {
+        const cardData = classTranslationData[".long-content-card"][index];
+        if (card && cardData) {
+            const badge = card.querySelector(".section-badge");
+            const title = card.querySelector(".custom-sec-title");
+            const h5Elements = card.querySelectorAll(".feature-item h5");
+            const pElements = card.querySelectorAll(".feature-item p");
+
+            if (badge && title && h5Elements.length >= 2 && pElements.length >= 2) {
+                if (!badge.getAttribute('data-ar-content')) badge.setAttribute('data-ar-content', badge.textContent);
+                if (!title.getAttribute('data-ar-content')) title.setAttribute('data-ar-content', title.textContent);
+                
+                if (!h5Elements[0].getAttribute('data-ar-content')) h5Elements[0].setAttribute('data-ar-content', h5Elements[0].textContent);
+                if (!h5Elements[1].getAttribute('data-ar-content')) h5Elements[1].setAttribute('data-ar-content', h5Elements[1].textContent);
+                if (!pElements[0].getAttribute('data-ar-content')) pElements[0].setAttribute('data-ar-content', pElements[0].textContent);
+                if (!pElements[1].getAttribute('data-ar-content')) pElements[1].setAttribute('data-ar-content', pElements[1].textContent);
+
+                if (lang === 'ar') {
+                    badge.textContent = badge.getAttribute('data-ar-content');
+                    title.textContent = title.getAttribute('data-ar-content');
+                    h5Elements[0].textContent = h5Elements[0].getAttribute('data-ar-content');
+                    h5Elements[1].textContent = h5Elements[1].getAttribute('data-ar-content');
+                    pElements[0].textContent = pElements[0].getAttribute('data-ar-content');
+                    pElements[1].textContent = pElements[1].getAttribute('data-ar-content');
+                } else {
+                    badge.textContent = cardData.badge[lang];
+                    title.textContent = cardData.title[lang];
+                    h5Elements[0].textContent = cardData.f1_h5[lang];
+                    pElements[0].textContent = cardData.f1_p[lang];
+                    h5Elements[1].textContent = cardData.f2_h5[lang];
+                    pElements[1].textContent = cardData.f2_p[lang];
+                }
+            }
+        }
+    });
+
+    // 4. ترجمة عناوين كارت المسيرة المهنية (Timeline)
+    const timelineCard = document.querySelector(".timeline-card");
+    if (timelineCard) {
+        const badge = timelineCard.querySelector(".section-badge");
+        const title = timelineCard.querySelector(".custom-sec-title");
+        if (badge && title) {
+            if (!badge.getAttribute('data-ar-content')) badge.setAttribute('data-ar-content', badge.textContent);
+            if (!title.getAttribute('data-ar-content')) title.setAttribute('data-ar-content', title.textContent);
+            badge.textContent = (lang === 'ar') ? badge.getAttribute('data-ar-content') : classTranslationData["timeline-badge"][lang];
+            title.textContent = (lang === 'ar') ? title.getAttribute('data-ar-content') : classTranslationData["timeline-title"][lang];
+        }
+    }
+
+    // 5. ترجمة نصوص خطوات الجدول الزمني
+    const steps = document.querySelectorAll(".timeline-step");
+    steps.forEach((step, index) => {
+        const stepData = classTranslationData[".timeline-step"][index];
+        if (step && stepData) {
+            const p = step.querySelector("p");
+            if (p) {
+                if (!p.getAttribute('data-ar-content')) p.setAttribute('data-ar-content', p.textContent);
+                p.textContent = (lang === 'ar') ? p.getAttribute('data-ar-content') : stepData.p[lang];
+            }
+        }
+    });
+
+    localStorage.setItem("appCurrentLang", lang);
+    const btnText = document.getElementById("customLangText");
+    if (btnText) btnText.textContent = labelTxt[lang];
+}
+
+function rotateLanguage() {
+    let current = localStorage.getItem("appCurrentLang") || "ar";
+    updateLanguage(langOrder[current]);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateLanguage(localStorage.getItem("appCurrentLang") || "ar");
+});
+
+</script>
+
+<script src="js/bootstrap.bundle.min.js" defer></script>
+<script src="nasr.js"></script>
+</body>
+</html>

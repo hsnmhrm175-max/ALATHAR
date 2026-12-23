@@ -1,0 +1,989 @@
+@import url('https://googleapis.com');
+
+:root {
+    --bg-dark: #02040a;
+    --bg-surface: #070c19;
+    --panel-bg: rgba(7, 12, 25, 0.45);
+    
+    /* الذهب الملكي المعتق ونقاؤه */
+    --gold: #dfba6b;
+    --gold-bright: #f3d798;
+    --gold-glow: rgba(223, 186, 107, 0.12);
+    --gold-border: rgba(223, 186, 107, 0.08);
+    
+    /* أخضر الزمرد والنقاء الروحي */
+    --emerald: #0fa470;
+    --emerald-glow: rgba(15, 164, 112, 0.25);
+    
+    /* أحمر قرمزي ناعم غير حاد */
+    --crimson: #de4343;
+    --crimson-glow: rgba(222, 67, 67, 0.25);
+    
+    /* نصوص عصرية ناصعة ومخملية */
+    --text-light: #f1f5f9;
+    --text-muted: #62738d;
+    --text-desc: #94a3b8;
+    
+    /* انسيابية الحركة الفاخرة */
+    --transition: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* تنسيق الحاوية الأساسية */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-family: sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* حاوية الحقل والأيقونة */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* تنسيق حقل الإدخال */
+.password-wrapper input {
+    width: 100%;
+    padding: 12px 45px 12px 12px; /* مسافة من اليمين للأيقونة لتناسب العربي */
+    font-size: 16px; /* يمنع الزوم التلقائي في الموبايل */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.password-wrapper input:focus {
+    border-color: #007bff;
+}
+
+/* تنسيق زر العين المتجاوب */
+.toggle-password {
+    position: absolute;
+    right: 12px; /* محاذاة يمين لتناسب اتجاه الكتابة العربي */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px; /* مساحة ضغط كبيرة ومريحة لإصبع الموبايل */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    user-select: none;
+}
+
+/* التحكم بحجم أيقونة SVG لتناسب اللاب توب والموبايل */
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover svg {
+    color: #333;
+}
+
+/* تعديلات خاصة بشاشات الموبايل */
+@media (max-width: 480px) {
+    .password-wrapper input {
+        padding: 14px 45px 14px 12px; /* زيادة الارتفاع قليلاً لتسهيل اللمس */
+    }
+    .toggle-password svg {
+        width: 22px; /* تكبير الأيقونة قليلاً لتناسب الشاشات الصغيرة */
+        height: 22px;
+    }
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: -0.01em;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.7;
+    /* دمج هالتين ضوئيتين في الخلفية تمنح عمقاً سحيقاً للموقع */
+    background-image: 
+        radial-gradient(circle at 50% -20%, rgba(223, 186, 107, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 30%, #060b17 0%, var(--bg-dark) 80%);
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px; 
+    margin: auto; 
+    width: 100%;
+    padding: 0 12px;
+}
+
+/* الشاشة واللوحة الرئيسية بأسلوب زجاجي شفاف فاخر Glassmorphism */
+.screen {
+    background: var(--panel-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--gold-border);
+    border-radius: 28px;
+    padding: 60px 45px;
+    text-align: center;
+    box-shadow: 
+        0 40px 100px -30px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0px 0px rgba(255, 255, 255, 0.03);
+    display: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* تأثير هالة سفلية ناعمة تضيء اللوحة */
+.screen::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(223, 186, 107, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.screen.active {
+    display: block;
+    animation: screenReveal 0.6s var(--transition) forwards;
+}
+
+@keyframes screenReveal {
+    from { opacity: 0; transform: scale(0.98) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+h1, h2, h3 {
+    font-family: 'Amiri', serif; 
+    color: var(--gold); 
+    margin-bottom: 18px; 
+    font-weight: 700;
+}
+
+h1 { 
+    font-size: 2.8rem; 
+    letter-spacing: 0px;
+    background: linear-gradient(180deg, #ffffff 30%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px var(--gold-glow);
+}
+
+h2 { font-size: 2.2rem; color: var(--gold-bright); }
+
+p { 
+    color: var(--text-desc); 
+    font-size: 1.1rem; 
+    max-width: 600px; 
+    margin: 0 auto 35px; 
+    font-weight: 400;
+}
+/* الأزرار والمجموعات التفاعلية والتحويم الفاخر */
+.btn-group {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 40px;
+}
+
+.btn {
+    padding: 18px 40px; font-size: 1.1rem; font-weight: 750; border-radius: 16px;
+    cursor: pointer; transition: all 0.4s var(--transition);
+    font-family: 'Cairo', sans-serif; border: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #03050a; 
+    box-shadow: 0 12px 30px rgba(223, 186, 107, 0.15);
+}
+
+.btn-gold:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 20px 40px rgba(223, 186, 107, 0.35);
+}
+
+/* تأثير لمعان ضوئي يمر على الزر عند التحويم */
+.btn-gold::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+.btn-gold:hover::before { left: 100%; }
+
+/* حقول الإدخال والـ Forms الراقية */
+.form-group { max-width: 440px; margin: 0 auto 28px; text-align: right; }
+label { display: block; margin-bottom: 12px; color: var(--gold-bright); font-size: 1rem; font-weight: 600; }
+
+input {
+    width: 100%; padding: 16px 24px; border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(3, 5, 10, 0.6);
+    color: #fff; font-size: 1.1rem; text-align: center; transition: all 0.3s var(--transition);
+}
+
+input:focus { 
+    outline: none; 
+    border-color: var(--gold); 
+    background: rgba(3, 5, 10, 0.8);
+    box-shadow: 0 0 25px rgba(223, 186, 107, 0.08); 
+}
+
+/* الجدول الذكي التفاعلي المستوحى من الأنظمة المتقدمة */
+.table-responsive {
+    overflow-x: auto; margin-top: 45px; border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03); 
+    background: rgba(3, 5, 10, 0.4);
+    box-shadow: inset 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+table { width: 100%; border-collapse: collapse; text-align: center; min-width: 800px; }
+th, td { padding: 22px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.02); border-left: 1px solid rgba(255, 255, 255, 0.02); }
+th { background: rgba(3, 5, 10, 0.8); color: var(--gold); font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; }
+
+.task-row { transition: background-color 0.3s ease; }
+.task-row:hover { background-color: rgba(255, 255, 255, 0.01); }
+
+.task-cell { 
+    font-size: 1.05rem; font-weight: 600; text-align: right; 
+    padding-right: 24px; color: #cbd5e1; max-width: 360px; 
+}
+
+/* تصميم المربعات التفاعلية (Checkboxes) الفاخرة */
+.day-check {
+    width: 42px; height: 42px; margin: 0 auto; border-radius: 12px; 
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.4); cursor: pointer; display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; font-weight: 900; transition: all 0.3s var(--transition);
+    user-select: none; color: transparent;
+}
+
+.day-check:hover {
+    border-color: var(--gold);
+    transform: scale(1.08);
+}
+
+.day-check.success { 
+    background-color: var(--emerald); 
+    border-color: var(--emerald); 
+    color: #ffffff; 
+    box-shadow: 0 0 20px var(--emerald-glow); 
+}
+
+.day-check.fail { 
+    background-color: var(--crimson); 
+    border-color: var(--crimson); 
+    color: #ffffff; 
+    box-shadow: 0 0 20px var(--crimson-glow); 
+}
+
+/* صندوق الإنجاز والنسبة المئوية المحفزة لقلب الغافل */
+.progress-box {
+    background: rgba(15, 164, 112, 0.04); 
+    border: 1px solid rgba(15, 164, 112, 0.18);
+    padding: 16px 32px; border-radius: 18px; margin-top: 45px; 
+    font-size: 1.3rem; font-weight: 600; display: inline-block;
+    box-shadow: inset 0 0 20px rgba(15, 164, 112, 0.02);
+}
+
+#progressPercent { 
+    color: var(--emerald); 
+    font-size: 1.9rem; 
+    font-weight: 900;
+    margin-right: 8px;
+    text-shadow: 0 0 20px var(--emerald-glow);
+}
+
+/* أزرار الإدارة التكميلية (خروج وتصفير) */
+.logout-btn { background: transparent; color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.05); }
+.logout-btn:hover { background: rgba(255, 255, 255, 0.03); color: #fff; border-color: rgba(255, 255, 255, 0.15); }
+
+.reset-data-btn { background: transparent; color: rgba(222, 67, 67, 0.7); border: 1px solid rgba(222, 67, 67, 0.15); }
+.reset-data-btn:hover { background: rgba(222, 67, 67, 0.05); color: var(--crimson); border-color: var(--crimson); }
+
+.info-msg { color: var(--gold-bright); margin-top: 14px; font-weight: 600; font-size: 1.05rem; }
+
+/* استجابة شاشات الهواتف المحمولة - عرض أقصى مع هامش بسيط */
+@media (max-width: 768px) {
+    body { 
+        padding: 4px; /* مسافة خارجية بسيطة جداً من حواف الشاشة */
+    }
+    
+    .container {
+        padding: 0;
+        width: 100%;
+    }
+    
+    .screen { 
+        padding: 28px 10px; /* تقليل المسافة الداخلية الجانبية لـ 10px فقط */
+        border-radius: 16px; 
+        width: 100%;
+    }
+    
+    .form-group {
+        max-width: 100%; /* السماح لحقول الإدخال بأخذ العرض المتاح بالكامل */
+    }
+    
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.5rem; }
+    p { font-size: 0.98rem; margin-bottom: 22px; }
+    .btn { width: 100%; padding: 15px; }
+    .btn-group { gap: 14px; }
+    th, td { padding: 12px 8px; font-size: 0.95rem; }
+    .task-cell { font-size: 0.9rem; padding-right: 10px; }
+    .day-check { width: 32px; height: 32px; border-radius: 8px; font-size: 0.95rem; }
+}
+
+/* ====================================================
+   منطقة التحكم الإدارية الحديثة (Cybernetic Action Hub)
+   ==================================================== */
+
+/* صندوق أزرار التنقل بين الأسابيع (المحقون بالجافا سكريبت) */
+#weekNavBox {
+    background: rgba(3, 5, 10, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 12px 24px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#weekLabelDisplay {
+    background: linear-gradient(180deg, #ffffff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px var(--gold-glow);
+    font-weight: 900 !important;
+}
+
+/* الأزرار الإدارية السفلية (تصفير البيانات والخروج) */
+.logout-btn, .reset-data-btn {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 14px !important;
+    padding: 14px 28px !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: var(--text-desc) !important;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* زر الخروج الفاخر */
+.logout-btn:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+}
+
+/* زر تصفير البيانات النيون المطور */
+.reset-data-btn {
+    color: rgba(239, 68, 68, 0.8) !important;
+    border: 1px solid rgba(239, 68, 68, 0.15) !important;
+}
+
+.reset-data-btn:hover {
+    color: #ffffff !important;
+    background: var(--crimson) !important;
+    border-color: var(--crimson) !important;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 30px var(--crimson-glow) !important;
+}
+
+/* إضافة خط توهج متحرك أسفل الأزرار عند التحويم ليعطي إحساساً بالنظام الحي */
+.logout-btn::after, .reset-data-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; width: 0; height: 2px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.logout-btn:hover::after { width: 60%; background: #ffffff; }
+.reset-data-btn:hover::after { width: 60%; background: #ffffff; }
+
+/* توافقية أزرار الإدارة مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .logout-btn, .reset-data-btn {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 16px !important;
+    }
+}
+/* ====================================================
+   لوحة الإنجاز والتحكم المدمجة المستقبلية (Unified Premium Hub)
+   ==================================================== */
+
+/* الصندوق الحاضن الرئيسي الذي يجمع النسبة والأزرار في شريط تفاعلي فاخر */
+.progress-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: 100%;
+    margin-top: 50px;
+    padding: 20px 35px;
+    background: rgba(3, 5, 10, 0.5);
+    border: 1px solid rgba(223, 186, 107, 0.08);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* تصميم جزء نسبة النجاح والتقدم داخل الشريط */
+.progress-text-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-desc);
+    font-family: 'Cairo', sans-serif;
+}
+
+#progressPercent { 
+    background: linear-gradient(135deg, #ffffff, var(--emerald));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.2rem; 
+    font-weight: 900;
+    text-shadow: 0 0 25px var(--emerald-glow);
+    font-family: 'Cairo', sans-serif;
+}
+
+/* مجموعة الأزرار الإدارية بداخل نفس الشريط */
+.admin-actions-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* التصميم الأساسي الموحد لزر الخروج والتصفير الرقمي */
+.logout-btn, .reset-data-btn {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 14px !important;
+    padding: 14px 28px !important;
+    font-size: 0.95rem !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* زر تسجيل الخروج الفاخر */
+.logout-btn { 
+    color: var(--text-desc) !important; 
+}
+/* تهيئة البعد الثالث للحاوية الأب لتقييم سينمائي عالمي */
+.container {
+    perspective: 1200px; /* يعطي عمقاً بصرياً ثلاثي الأبعاد عند الدوران */
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d; /* يجبر العناصر الداخلية على الحفاظ على أبعادها ثلاثية الأبعاد */
+}
+
+/* الكلاس الذي سيتم إضافته بواسطة الجافا سكريبت لقلب الشاشة بالكامل */
+.container.flipped-layout {
+    transform: rotateY(180deg); /* قلب الحاوية بالكامل حول المحور الأفقي */
+}
+
+/* ضبط الشاشات لتتوافق مع خاصية الدوران وإخفاء الظهر */
+.screen {
+    width: 100%;
+    backface-visibility: hidden; /* سحر إخفاء العناصر عندما تنقلب لكي لا تظهر النصوص مقلوبة */
+    -webkit-backface-visibility: hidden;
+    transition: opacity 0.4s ease;
+}
+
+/* شاشة الجدول التفاعلي يتم تدويرها مسبقاً في الخلفية 
+   لكي تصبح معتدلة وصحيحة فور حدوث الانقلاب الكامل للحاوية */
+#dashboardScreen {
+    transform: rotateY(180deg);
+}
+
+/* ضبط الانسيابية وحركة الكروت لتبدو كالألعاب على شاشة الهاتف */
+@media (max-width: 768px) {
+    .container {
+        perspective: 1000px; /* تقليل العمق قليلاً ليناسب شاشات الموبايل الصغيرة */
+    }
+}
+
+.logout-btn:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+}
+
+/* زر إعادة ضبط وتصفير البيانات النيون */
+.reset-data-btn { 
+    color: rgba(239, 68, 68, 0.75) !important; 
+    border-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.reset-data-btn:hover {
+    color: #ffffff !important;
+    background: var(--crimson) !important;
+    border-color: var(--crimson) !important;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px var(--crimson-glow) !important;
+}
+
+/* استجابة شاشات الهواتف لجعل الشريط يتحول لعمود أنيق ومنظم تلقائياً */
+@media (max-width: 768px) {
+    .progress-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        gap: 20px;
+    }
+    
+    .progress-text-wrapper {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .admin-actions-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    
+    .logout-btn, .reset-data-btn {
+        width: 100%;
+        padding: 16px !important;
+    }
+.mobile-hint{
+    text-align:center;
+    color:#D4AF37;
+    margin:10px 0;
+    font-size:14px;
+    display:none;
+}
+
+}
+
+@media (max-width:768px){
+    .mobile-hint{
+        display:block;
+    }
+}
+
+:root {
+    --bg-dark: #02040a;
+    --bg-surface: #070c19;
+    --panel-bg: rgba(7, 12, 25, 0.45);
+    
+    /* الذهب الملكي المعتق ونقاؤه الأصلي */
+    --gold: #dfba6b;
+    --gold-bright: #f3d798;
+    --gold-glow: rgba(223, 186, 107, 0.15);
+    --gold-border: rgba(223, 186, 107, 0.12);
+    
+    /* أخضر الزمرد الزاهي للأزرار والنجاح */
+    --emerald: #0fa470;
+    --emerald-glow: rgba(15, 164, 112, 0.25);
+    
+    /* أحمر قرمزي */
+    --crimson: #de4343;
+    --crimson-glow: rgba(222, 67, 67, 0.25);
+    
+    /* ألوان الميكس المودرن للشاشة الداخلية */
+    --sapphire-blue: #1e3a8a;
+    --orchid-purple: #6d28d9;
+    --neon-glow-mix: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(109, 40, 217, 0.3) 100%);
+    
+    /* نصوص عصرية ناصعة ومخملية */
+    --text-light: #f1f5f9;
+    --text-muted: #62738d;
+    --text-desc: #94a3b8;
+    
+    --transition: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* الكارد الأم: تم إرجاعه لحجمه الأصلي الفاخر والواسع وعدم ضغطه */
+.card-container {
+    background-color: var(--bg-surface);
+    background-image: radial-gradient(circle at top right, var(--gold-glow), transparent 60%);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px; /* حواف ناعمة أصلية */
+    width: 100%;
+    max-width: 460px; /* العرض الأصلي المريح والواسع */
+    margin: 80px auto 20px auto; 
+    padding: 35px 25px; /* مساحات داخلية ممتازة وغير مضغوطة */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- الشاشة الرئيسية (اللي برة): فخمة وزاهية ومريحة --- */
+.main-menu-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 25px 20px;
+}
+
+.main-title {
+    color: var(--gold);
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 8px;
+   margin-top: 5px;
+    font-weight: 700;
+}
+
+.main-desc {
+    color: var(--text-desc);
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.buttons-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* أزرار الهوم الزاهية والقوية بحجمها الأصلي */
+.btn {
+    padding: 15px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s var(--transition);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-gold { background-color: var(--gold); color: var(--bg-dark); }
+.btn-gold:hover { background-color: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 6px 15px var(--gold-glow); }
+
+.btn-emerald { background-color: var(--emerald); }
+.btn-emerald:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 15px var(--emerald-glow); }
+
+.btn-crimson { background-color: var(--crimson); }
+.btn-crimson:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 15px var(--crimson-glow); }
+
+
+/* --- الشاشة الداخلية (اللي جوه): المحتوى بداخلها مضغوط وملموم لراحة العين --- */
+
+.view-panel {
+    display: none;
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 0.35s var(--transition), transform 0.35s var(--transition);
+}
+
+.view-panel.active {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.azkar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--gold-border);
+    padding-bottom: 10px;
+}
+
+/* زر عودة مميز ببوردر وخلفية بارزة */
+.btn-back-prominent {
+    background: rgba(223, 186, 107, 0.07);
+    border: 1px solid rgba(223, 186, 107, 0.4);
+    color: var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.btn-back-prominent:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+}
+
+.sub-title { color: var(--gold); font-size: 1.15rem; }
+
+/* أنيميشن الانتقال السلس للأذكار */
+.zekr-slider-container {
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    opacity: 1;
+    transform: translateX(0);
+}
+.zekr-slider-container.fade-out { opacity: 0; transform: translateX(-12px); }
+.zekr-slider-container.fade-out-prev { opacity: 0; transform: translateX(12px); }
+
+/* دليل الفضل: ملموم ومضغوط الارتفاع */
+.zekr-guide-box {
+    background: rgba(223, 186, 107, 0.02);
+    border-right: 3px solid var(--gold);
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    color: var(--gold-bright);
+    text-align: right;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* صندوق الذكر الداخلي: مضغوط وملموم لراحة العين مع ميكس الألوان الملكية المودرن */
+.content-box {
+    background: var(--neon-glow-mix); 
+    border: 1px solid rgba(223, 186, 107, 0.25); 
+    border-radius: 12px;
+    padding: 14px 16px;
+    min-height: 85px; /* الصندوق الداخلي نفسه هو المضغوط لمنع تشتت النظر */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* نصوص الأذكار الملمومة والمريحة للعين */
+.zekr-text { 
+    font-size: 1rem; 
+    line-height: 1.55; 
+    text-align: center; 
+    color: #ffffff; 
+    font-weight: 500;
+}
+.zekr-source { font-size: 0.75rem; color: var(--gold-bright); opacity: 0.7; text-align: center; margin-top: 6px; }
+
+/* قسم العداد منخفض الارتفاع */
+.counter-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.target-badge {
+    background: rgba(7, 12, 25, 0.6);
+    border: 1px solid var(--gold-border);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--text-desc);
+}
+#target-number { color: var(--gold); font-weight: bold; }
+
+/* العداد الدائري الملموم */
+.counter-trigger {
+    background: rgba(7, 12, 25, 0.5);
+    border: 3px solid var(--gold);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.18s var(--transition);
+    box-shadow: inset 0 0 8px var(--gold-glow);
+}
+.counter-trigger:active { transform: scale(0.96); }
+#counter-number { font-size: 1.5rem; font-weight: 700; color: #fff; }
+.counter-label { font-size: 0.55rem; color: var(--text-desc); }
+
+/* العداد عند الاكتمال */
+.counter-trigger.completed {
+    border-color: var(--emerald);
+    box-shadow: inset 0 0 8px var(--emerald-glow), 0 0 10px var(--emerald-glow);
+}
+.counter-trigger.completed #counter-number { color: var(--emerald); }
+
+.navigation-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-btn {
+    background: var(--panel-bg);
+    border: 1px solid var(--gold-border);
+    color: var(--text-light);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+.nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+.progress-text { color: var(--text-muted); font-size: 0.8rem; }
+
+@media (max-width: 480px) {
+    .card-container { max-width: 95%; margin-top: 40px; padding: 20px 15px; }
+    .main-title { font-size: 1.5rem; }
+    .zekr-text { font-size: 0.95rem; }
+}
+
+
+
+
+/* =======================================================
+   تنسيق محراب الورد اليومي - فخامة النصوص والزخارف الإسلامية
+   ======================================================= */
+
+/* الحاوية الأساسية للأذكار */
+.zekr-slider-container {
+    background: #0b1310; /* اللون الداكن الواقعي المطابق تماماً لروح موقعك */
+    border: 1px solid rgba(212, 175, 55, 0.15); /* حدود مذهبة ناعمة */
+    border-radius: 12px; /* زوايا منحنية رشيقة ومتناسقة بالملي مع الهاتف */
+    padding: 16px;
+    margin: 15px auto;
+    max-width: 580px; /* مضغوط ومثالي جداً للهواتف */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* صندوق المحتوى النصي الداخلي */
+.content-box {
+    position: relative;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.02) 0%, rgba(0, 0, 0, 0) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.08);
+    border-radius: 8px;
+    padding: 18px 22px;
+    text-align: center; /* توسيط النص ليعطيه جلالاً وهيبة كتابية */
+    box-shadow: inset 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* تنسيق شيك ووقور جداً لنص الذكر والدعاء الشريف */
+.zekr-text {
+    color: #e2f0e9; /* لون المصاحف الرقمية الفاخر المريح جداً للعين للتدبر والقراءة */
+    font-size: 16px; /* مقاس خط ممتد ومثالي للقرّاء على شاشات الموبايل */
+    line-height: 1.8; /* مسافة مريحة وسلسة جداً بين السطور للقراءة */
+    margin: 0 0 14px 0;
+    font-weight: bold; /* خط عريض يعكس عظمة وجلال الكلام */
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* الأقواس والزخارف الإسلامية المذهبة والمشعة المحيطة بالنص الشريف */
+.zekr-text::before {
+    content: " ﴿ ";
+    color: #e5c158; /* نفس التدرج الذهبي الدافئ بموقعك */
+    font-size: 22px;
+    font-family: "Times New Roman", serif;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.zekr-text::after {
+    content: " ﴾ ";
+    color: #e5c158;
+    font-size: 22px;
+    font-family: "Times New Roman", serif;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* عرض التوثيق والمصدر بأسفل النص */
+.zekr-source {
+    color: rgba(212, 175, 55, 0.65); /* لون ذهبي خافت وراقي جداً */
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+    display: block;
+}
+
+/* شريط التوجيه والفضل الفوقي */
+.zekr-guide-box {
+    color: #8fa096;
+    font-size: 12.5px;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* 📱 ضبط التجاوب المطلق لتوفير أقصى مساحة عرض على الموبايل */
+@media (max-width: 768px) {
+    .zekr-slider-container {
+        padding: 12px;
+        margin: 10px auto;
+        border-radius: 10px;
+    }
+    .content-box {
+        padding: 14px 16px;
+    }
+    .zekr-text {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+    .zekr-text::before, .zekr-text::after {
+        font-size: 18px;
+    }
+    .zekr-source {
+        font-size: 11px;
+    }
+    .zekr-guide-box {
+        font-size: 11.5px;
+    }
+}
+
+
+.mobile-hint{
+    margin-top: 25px;
+}
+
+
+
+
+

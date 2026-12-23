@@ -1,0 +1,296 @@
+/* باتون العنوان - أعرض وأفخم */
+h1 {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+  text-align: center;
+  font-family: 'Traditional Arabic', 'Scheherazade', serif;
+  font-size: 28px;
+  padding: 16px 60px;
+  border-radius: 60px;
+  display: inline-block;
+  min-width: 320px;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.35);
+  transition: all 0.4s ease;
+  margin: 0 auto 30px;
+  border: none;
+}
+
+h1:hover {
+  background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.5);
+  letter-spacing: 1.5px;
+}
+
+/* الفيديو - من غير فراغات */
+
+video {
+  border: 2px solid #3B82F6;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(30, 58, 138, 0.15);
+  transition: all 0.4s ease;
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+video:hover {
+  border-color: #1D4ED8;
+  box-shadow: 0 10px 35px rgba(30, 58, 138, 0.35);
+  transform: scale(1.02);
+}
+
+
+.husary-wrap {
+  max-width: 700px;
+
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  direction: rtl;
+}
+
+/* الألوان */
+:root {
+  --card-bg: #151a22;
+  --card-hover: #1c2330;
+  --blue-main: #3b82f6;
+  --blue-glow: rgba(59, 130, 246, 0.4);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(59, 130, 246, 0.2);
+}
+
+/* كارت الشيخ - في النص */
+.sheikh-card {
+  background: linear-gradient(135deg, var(--card-bg) 0%, #0f141c 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 16px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sheikh-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-main), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.sheikh-card:hover::before {
+  opacity: 1;
+}
+
+.sheikh-card:hover {
+  background: var(--card-hover);
+  box-shadow: 0 8px 30px var(--blue-glow);
+  transform: translateY(-4px);
+}
+
+.sheikh-icon {
+  font-size: 24px;
+  color: var(--blue-main);
+  background: rgba(59, 130, 246, 0.1);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.sheikh-info h3 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-main);
+  font-weight: 700;
+  font-family: 'Traditional Arabic', 'Scheherazade', serif;
+}
+
+.sheikh-info p {
+  margin: 4px 0 0;
+  font-size: 19px;
+  color: #cbd5e1;
+  font-weight: 700;
+  font-family: 'Traditional Arabic', 'Scheherazade', serif;
+}
+
+
+
+@keyframes bounce {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(4px); }
+}
+
+/* موبايل */
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-card {
+    min-height: auto;
+    padding: 14px;
+  }
+  h1 { font-size: 24px; padding: 14px 40px; }
+  .sheikh-info h3 { font-size: 20px; }
+  .sheikh-info p { font-size: 18px; }
+  .custom-sec-title { font-size: 20px; }
+  .feature-item h5 { font-size: 18px; }
+  .feature-item p,
+  .timeline-step p { font-size: 19px; }
+}
+
+
+
+/* ضبط الصورة */
+.hosary {
+    width: 800px;
+    max-width: 600px;
+    height: 400px;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+@media (max-width: 576px) {
+    .hosary {
+        max-width: 90%;
+        margin-top: 25px !important;
+    }
+}
+
+
+@media (max-width: 380px) {
+    .cyber-beast-container { padding: 16px 14px !important; }
+    .cyber-beast-img-holder { height: 155px !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* تطبيق الخط المعتمد والانسيابية الكاملة على العناصر الأساسية والظاهرة */
+
+
+
+
+#surahList,
+#nowPlaying {
+    font-family: 'Plus Jakarta Sans', 'Amiri', serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+
+
+
+/* 3️⃣ أسماء السور داخل القائمة (قائمة السور) */
+#surahList {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.6 !important;
+}
+
+/* 4️⃣ عنوان السورة الشغالة في شريط التحكم السفلي */
+#nowPlaying {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+}
+
+
+
+.min {
+  color: #888;
+  font-size: 18px;
+  margin-top: 30px;
+  font-weight: 600;
+
+}
+/* ===== قائمة السور: بلاطات ===== */
+.surah-page { max-width:650px; margin:20px auto 0; padding:10px; }
+#surahList { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-bottom:110px; }
+.surah-tile { position:relative; isolation:isolate; overflow:hidden; min-height:118px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:2px; padding:14px; border:0; border-radius:22px 4px; background:#172133; color:#fff; text-align:right; direction:rtl; cursor:pointer; font-family:'Amiri',serif; }
+.surah-tile:nth-child(even) { border-radius:4px 22px; }
+.surah-tile b { position:absolute; z-index:-1; left:8px; top:-14px; font-size:76px; color:rgba(147,197,253,.11); }
+.surah-tile strong { font-size:25px; }
+.surah-tile small { font-size:14px; color:#93a9c9; }
+.surah-tile::after { content:''; position:absolute; z-index:-1; top:0; bottom:0; right:0; width:var(--p,0%); background:linear-gradient(270deg,#1d4ed8,#3b82f6); }
+.surah-tile.active-item { box-shadow:inset 0 0 0 2px #60a5fa; }
+.surah-tile.active-item small { color:#fff; }
+.surah-tile:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+
+/* ===== البحث ===== */
+.search-container { max-width:450px; margin:0 auto; padding:0 10px; }
+.search-box-wrapper { position:relative; display:flex; align-items:center; }
+.search-box-wrapper input { width:100%; padding:14px 45px 14px 20px; background:transparent; border:0; border-bottom:1px solid rgba(147,197,253,.3); color:#fff; font:16px 'Cairo',sans-serif; text-align:right; outline:none; }
+.search-box-wrapper input:focus { border-bottom-color:#60a5fa; }
+.search-icon { position:absolute; right:18px; display:flex; pointer-events:none; }
+.search-icon svg { stroke:#3b82f6; }
+
+/* ===== المشغل ===== */
+.modern-player-card { position:fixed; bottom:0; left:50%; transform:translate(-50%,120%); width:100%; max-width:650px; box-sizing:border-box; display:flex; align-items:center; gap:10px; direction:rtl; padding:10px 14px; background:#0f1a2e; border-top:2px solid #3b82f6; border-radius:18px 18px 0 0; transition:transform .4s; z-index:9999; }
+.modern-player-card.active { transform:translate(-50%,0); }
+.modern-avatar-wrapper { display:none; }
+.modern-player-info { flex:1; min-width:0; }
+.modern-player-title { color:#fff; font-size:18px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.modern-player-time { direction:ltr; text-align:right; white-space:nowrap; color:#93c5fd; font:12px monospace; }
+.modern-player-controls { display:flex; align-items:center; gap:6px; }
+.modern-ctrl-btn { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(96,165,250,.3); border-radius:50%; background:transparent; color:#fff; font-size:20px; text-decoration:none; cursor:pointer; }
+.modern-ctrl-btn.main-play { width:44px; height:44px; background:#3b82f6; }
+#customLangWrapper { bottom:80px!important; }
+
+.rent { color:#0c0c0c; font-size:22px; }
+.img-fluid { width:1000px; height:550px; }
+@media (max-width:768px) { img { max-width:90%!important; height:auto!important; } }
+/* البلاطات تحت بعض */
+#surahList { grid-template-columns:1fr; }
+.surah-tile { min-height:88px; justify-content:center; padding:12px 20px; }
+.surah-tile b { left:18px; top:50%; transform:translateY(-50%); font-size:58px; }
+
+/* البحث مدوّر */
+.search-box-wrapper input { border:1px solid rgba(96,165,250,.3); border-radius:50px; background:#151a22; }
+.search-box-wrapper input:focus { border-color:#3b82f6; box-shadow:0 0 15px rgba(59,130,246,.4); }
+
+/* زرار التنزيل */
+#playerBar a.modern-ctrl-btn { background:rgba(59,130,246,.18); border:0; border-radius:12px; color:#93c5fd; }
+#playerBar a.modern-ctrl-btn:active { background:#3b82f6; color:#fff; }
+/* المسافات */
+.hosary { margin:24px 0 0 !important; }
+.container.mt-5 { margin-top:28px !important; }
+
+/* باتون شيخ المقارئ */
+h1.btn-title { display:block; box-sizing:border-box; width:calc(100% - 24px); max-width:420px; min-width:0; margin:0 auto 28px !important; padding:13px 20px; font-size:27px; font-weight:700; }
+h1.btn-title:hover { letter-spacing:normal; }
+.husary-wrap { margin:0 auto; }
+
+/* زرار الترجمة تحت، ويطلع بس لما المشغل يظهر */
+#customLangWrapper { bottom:16px !important; }
+body:has(.modern-player-card.active) #customLangWrapper { bottom:80px !important; }
+html:is([lang^="en"],[lang^="fr"]) .surah-tile { direction:ltr; text-align:left; }
+html:is([lang^="en"],[lang^="fr"]) .surah-tile b { left:auto; right:18px; }
+html:is([lang^="en"],[lang^="fr"]) .surah-tile::after { right:auto; left:0; transform:scaleX(-1); }
+/* تصغير الخط في الإنجليزي والفرنساوي */
+html:is([lang^="en"],[lang^="fr"]) h1.btn-title { font-size:19px; padding:12px 16px; }
+html:is([lang^="en"],[lang^="fr"]) .sheikh-info h3 { font-size:18px; }
+html:is([lang^="en"],[lang^="fr"]) .sheikh-info p { font-size:15px; }
+html:is([lang^="en"],[lang^="fr"]) .quran-header { font-size:17px; }
+html:is([lang^="en"],[lang^="fr"]) .arrows { font-size:15px; }
+html:is([lang^="en"],[lang^="fr"]) .arrows span { font-size:15px; }
+html:is([lang^="en"],[lang^="fr"]) .download-link { font-size:14px; }
+/* صورة الشيخ الحصري */
+img.hosary { display:block; width:90% !important; max-width:380px !important; height:auto !important; margin-inline:auto !important; }

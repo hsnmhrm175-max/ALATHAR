@@ -1,0 +1,2034 @@
+
+:root {
+    --calc-bg: #080d17;
+    --calc-panel: #101a29;
+    --calc-card: #172437;
+    --calc-card-hover: #1d3046;
+    --calc-gold: #d8b765;
+    --calc-gold-light: #f1d994;
+    --calc-gold-dark: #a98235;
+    --calc-green: #4c9b7a;
+    --calc-text: #f3f3ee;
+    --calc-muted: #a8b3bd;
+    --calc-border: rgba(216, 183, 101, .28);
+    --calc-radius: 18px;
+    --calc-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.inheritance-box,
+.zakat-container {
+    font-family: 'Cairo', sans-serif;
+    color: var(--calc-text);
+    box-sizing: border-box;
+}
+
+.inheritance-box *,
+.zakat-container * {
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   حاسبة المواريث
+   ===================================================== */
+
+.inheritance-box {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 38px 30px;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, rgba(216,183,101,.10), transparent 35%),
+        linear-gradient(145deg, #142338, #080e19 75%);
+    border: 1px solid var(--calc-border);
+    border-radius: 24px;
+    box-shadow: var(--calc-shadow);
+    overflow: hidden;
+}
+
+.inheritance-box h3 {
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.icon-cartoon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 0 15px rgba(216,183,101,.4));
+    animation: calcFloat 4s ease-in-out infinite;
+}
+
+@keyframes calcFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.inheritance-box .sub {
+    color: var(--calc-muted);
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+/* خانات الإدخال */
+
+.inheritance-box .form-group label {
+    display: block;
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.inheritance-box .form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #091321;
+    border: 1px solid #46566b;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 19px;
+    text-align: center;
+    outline: none;
+    margin-bottom: 25px;
+    transition: .25s;
+}
+
+.inheritance-box .form-group input:focus {
+    border-color: var(--calc-gold);
+    box-shadow: 0 0 0 3px rgba(216,183,101,.12);
+}
+
+/* عنوان قسم الورثة */
+
+.inheritance-box .heirs-section h4 {
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    text-align: right;
+    margin: 30px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--calc-border);
+}
+
+/* شبكة الورثة */
+
+.inheritance-box .heirs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.inheritance-box .heir-item {
+    background: var(--calc-card);
+    border: 1px solid #314257;
+    border-radius: 14px;
+    padding: 15px 10px;
+    transition: .25s;
+}
+
+.inheritance-box .heir-item:hover {
+    background: var(--calc-card-hover);
+    border-color: var(--calc-gold-dark);
+    transform: translateY(-3px);
+}
+
+.inheritance-box .heir-item label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.inheritance-box .heir-item input {
+    width: 100%;
+    padding: 10px 7px;
+    background: #091321;
+    border: 1px solid #43536a;
+    border-radius: 9px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+}
+
+.inheritance-box .heir-item input:focus {
+    border-color: var(--calc-gold);
+}
+
+/* زر حساب المواريث */
+
+.inheritance-box .calc-btn {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #f0d58e, #b58c3e);
+    color: #111a20;
+    border: none;
+    border-radius: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.inheritance-box .calc-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(216,183,101,.25);
+}
+
+/* نتائج المواريث */
+
+.inheritance-box .result-box,
+.inheritance-box #result {
+    width: 100%;
+    margin-top: 32px;
+    padding: 25px;
+    background: #0b1522;
+    border: 1px solid var(--calc-border);
+    border-radius: 18px;
+    text-align: right;
+    box-shadow: inset 0 0 20px rgba(0,0,0,.12);
+}
+
+.inheritance-box .result-box h4,
+.inheritance-box #result h4 {
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.inheritance-box #resultContent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    direction: rtl;
+}
+
+.inheritance-box #resultContent > .result-row:not(.total-row) {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px !important;
+    margin: 0 !important;
+    background: var(--calc-card) !important;
+    border: 1px solid #34465b !important;
+    border-radius: 13px;
+    color: var(--calc-text) !important;
+    font-family: 'Cairo', sans-serif !important;
+    font-size: 16px !important;
+}
+
+.inheritance-box #resultContent .result-row > span:first-child {
+    flex: 1;
+    min-width: 130px;
+    line-height: 1.9;
+}
+
+.inheritance-box #resultContent .result-row > span:first-child b {
+    display: block;
+    color: var(--calc-gold-light) !important;
+    font-size: 21px !important;
+    margin-top: 4px;
+}
+
+.inheritance-box #resultContent .result-row > span:first-child span {
+    display: block;
+    color: var(--calc-muted) !important;
+    font-size: 13px !important;
+}
+
+.inheritance-box #resultContent .result-row > span:last-child {
+    color: var(--calc-gold-light) !important;
+    background: rgba(216,183,101,.1);
+    border: 1px solid var(--calc-border);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 14px !important;
+    white-space: nowrap;
+}
+
+.inheritance-box #resultContent > .total-row {
+    background: linear-gradient(120deg, #4b3a1c, #25200f) !important;
+    border: 1px solid var(--calc-gold-dark) !important;
+    border-radius: 13px;
+    padding: 17px !important;
+    color: var(--calc-gold-light) !important;
+}
+
+/* المحجوبون والتنبيهات */
+
+.inheritance-box #resultContent > div[style*="background:black"] {
+    background: #192638 !important;
+    border: 1px solid var(--calc-border) !important;
+    border-radius: 14px !important;
+    padding: 17px !important;
+}
+
+.inheritance-box #resultContent > div[style*="background:black"] h4 {
+    color: var(--calc-gold-light) !important;
+    border: none !important;
+    text-align: right !important;
+    font-size: 20px !important;
+}
+
+.inheritance-box #resultContent > div[style*="background:black"] > div {
+    color: var(--calc-text) !important;
+    border-bottom: 1px solid #354458 !important;
+    padding: 11px 4px !important;
+}
+
+.inheritance-box #resultContent > div[style*="border:1px solid #B8860B"] {
+    background: rgba(216,183,101,.09) !important;
+    border: 1px solid var(--calc-gold-dark) !important;
+    border-radius: 12px !important;
+    color: var(--calc-gold-light) !important;
+    padding: 15px !important;
+    line-height: 2 !important;
+}
+
+.inheritance-box .note {
+    color: var(--calc-muted);
+    font-family: 'Amiri', serif;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 22px;
+}
+
+/* =====================================================
+   حاسبة الزكاة
+   ===================================================== */
+
+.zakat-divider {
+    width: 100%;
+    max-width: 900px;
+    height: 2px;
+    margin: 75px auto 50px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--calc-gold-dark),
+        var(--calc-gold-light),
+        var(--calc-gold-dark),
+        transparent
+    );
+    box-shadow: 0 0 15px rgba(216,183,101,.2);
+}
+
+.zakat-container {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 80px;
+    padding: 38px 30px;
+    background:
+        radial-gradient(circle at top left, rgba(216,183,101,.09), transparent 35%),
+        linear-gradient(145deg, #142338, #080e19 75%);
+    border: 1px solid var(--calc-border);
+    border-radius: 24px;
+    box-shadow: var(--calc-shadow);
+    overflow: hidden;
+}
+
+/* رأس حاسبة الزكاة */
+
+.zakat-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.zakat-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 0 17px rgba(216,183,101,.4));
+    animation: zakatGlow 3s ease-in-out infinite;
+}
+
+@keyframes zakatGlow {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(216,183,101,.3)); }
+    50% { filter: drop-shadow(0 0 28px rgba(216,183,101,.65)); }
+}
+
+.zakat-header h2 {
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 32px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.zakat-header p {
+    color: var(--calc-muted);
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* أزرار أنواع الزكاة */
+
+.zakat-types {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 30px;
+}
+
+.zakat-types button {
+    min-width: 0;
+    padding: 15px 7px;
+    background: var(--calc-card);
+    color: var(--calc-gold-light);
+    border: 1px solid #43536a;
+    border-radius: 12px;
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.zakat-types button:hover {
+    background: var(--calc-card-hover);
+    border-color: var(--calc-gold);
+    transform: translateY(-3px);
+}
+
+.zakat-types button.active {
+    background: linear-gradient(135deg, #e7c879, #a98235);
+    color: #111a20;
+    border-color: #f1d994;
+    box-shadow: 0 5px 18px rgba(216,183,101,.2);
+}
+
+/* نماذج الزكاة */
+
+#zakat-form-container {
+    direction: rtl;
+    text-align: right;
+}
+
+#zakat-form-container .form-group {
+    margin-bottom: 22px;
+}
+
+#zakat-form-container label {
+    display: block;
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#zakat-form-container input:not([type="checkbox"]),
+#zakat-form-container select {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    background: #091321;
+    border: 1px solid #46566b;
+    border-radius: 11px;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    outline: none;
+    transition: .25s;
+}
+
+#zakat-form-container input:focus,
+#zakat-form-container select:focus {
+    border-color: var(--calc-gold);
+    box-shadow: 0 0 0 3px rgba(216,183,101,.12);
+}
+
+#zakat-form-container select option {
+    background: #101a29;
+    color: white;
+}
+
+#zakat-form-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--calc-gold-dark);
+    vertical-align: middle;
+    margin-left: 7px;
+}
+
+/* زر حساب الزكاة */
+
+.zakat-calc-btn {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #f0d58e, #b58c3e);
+    color: #111a20;
+    border: none;
+    border-radius: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.zakat-calc-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(216,183,101,.25);
+}
+
+/* نتائج الزكاة */
+
+.zakat-result {
+    display: none;
+    width: 100%;
+    margin-top: 30px;
+    padding: 24px;
+    background: #0b1522;
+    border: 1px solid var(--calc-gold-dark);
+    border-radius: 17px;
+    text-align: right;
+    box-shadow: inset 0 0 20px rgba(0,0,0,.12);
+    box-sizing: border-box;
+}
+
+.zakat-result.show {
+    display: block;
+    animation: zakatSlide .4s ease;
+}
+
+@keyframes zakatSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.zakat-result .result-title {
+    color: var(--calc-gold-light);
+    font-family: 'Amiri', serif;
+    font-size: 25px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+#zakat-result-text {
+    color: var(--calc-text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    line-height: 2.1;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#zakat-result-text b {
+    color: var(--calc-gold-light);
+    font-weight: 800;
+}
+
+#zakat-result-text hr {
+    border: none;
+    border-top: 1px solid var(--calc-border);
+    margin: 18px 0;
+}
+
+#zakat-result-text p {
+    color: var(--calc-muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 14px;
+}
+
+/* رسائل التنبيه داخل النتائج */
+
+#zakat-result-text div[style*="background:#fff3cd"] {
+    background: rgba(216,183,101,.12) !important;
+    color: var(--calc-gold-light) !important;
+    border: 1px solid var(--calc-gold-dark);
+    border-radius: 12px !important;
+    padding: 14px !important;
+    line-height: 2;
+}
+
+/* زر إعادة الضبط */
+
+.zakat-container .reset-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #172437;
+    color: var(--calc-gold-light);
+    border: 1px solid var(--calc-gold-dark);
+    border-radius: 11px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.zakat-container .reset-btn:hover {
+    background: #24354a;
+}
+
+/* =====================================================
+   التجاوب مع الشاشات المتوسطة
+   ===================================================== */
+
+@media (max-width: 800px) {
+    .inheritance-box,
+    .zakat-container {
+        padding: 28px 20px;
+    }
+
+    .inheritance-box .heirs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .zakat-types {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =====================================================
+   التجاوب مع الهواتف
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .inheritance-box,
+    .zakat-container {
+        padding: 22px 13px;
+        border-radius: 18px;
+        margin-top: 20px;
+    }
+
+    .inheritance-box h3,
+    .zakat-header h2 {
+        font-size: 26px;
+    }
+
+    .inheritance-box .sub,
+    .zakat-header p {
+        font-size: 15px;
+    }
+
+    .inheritance-box .heirs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .inheritance-box .heir-item {
+        padding: 12px 7px;
+    }
+
+    .inheritance-box .heir-item label {
+        font-size: 15px;
+    }
+
+    .inheritance-box .result-box,
+    .inheritance-box #result,
+    .zakat-result {
+        padding: 15px 12px;
+    }
+
+    .inheritance-box #resultContent > .result-row:not(.total-row) {
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+
+    .inheritance-box #resultContent .result-row > span:first-child b {
+        font-size: 18px !important;
+    }
+
+    .zakat-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .zakat-types button {
+        padding: 13px 5px;
+        font-size: 16px;
+    }
+
+    #zakat-form-container label {
+        font-size: 17px;
+    }
+
+    #zakat-result-text {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    .zakat-calc-btn,
+    .inheritance-box .calc-btn {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    .zakat-divider {
+        margin: 45px auto 35px;
+    }
+}
+
+/* تقليل الحركة لمن يفضل ذلك */
+@media (prefers-reduced-motion: reduce) {
+    .icon-cartoon,
+    .zakat-icon,
+    .zakat-result.show {
+        animation: none !important;
+    }
+
+    .inheritance-box *,
+    .zakat-container * {
+        transition: none !important;
+    }
+}
+
+
+html,
+body {
+    background: #080e18 !important;
+    color: #edf2ed;
+}
+
+/* الحاوية الرئيسية */
+.inheritance-box {
+    background: linear-gradient(
+        145deg,
+        #142a2b,
+        #0c1721 55%,
+        #101d29
+    ) !important;
+
+    border: 1px solid rgba(191, 163, 100, .55) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4) !important;
+}
+
+/* الزخارف */
+.inheritance-box::before {
+    background: rgba(190, 163, 100, .12) !important;
+}
+
+.inheritance-box::after {
+    background: rgba(68, 139, 119, .12) !important;
+}
+
+/* الأيقونة */
+.inheritance-box .icon-cartoon {
+    filter: drop-shadow(
+        0 5px 15px rgba(191, 163, 100, .3)
+    ) !important;
+}
+
+/* العناوين والنصوص */
+.inheritance-box h3,
+.inheritance-box .form-group label,
+.inheritance-box .heirs-section h4,
+.inheritance-box .heir-item label,
+.inheritance-box .result-box h4 {
+    color: #d9bd7c !important;
+}
+
+.inheritance-box .sub {
+    color: #aebbb9 !important;
+}
+
+.inheritance-box .note {
+    color: #9caaa6 !important;
+}
+
+/* خانات الإدخال */
+.inheritance-box .form-group input,
+.inheritance-box .heir-item input {
+    background: #0a141d !important;
+    border: 1px solid #536c68 !important;
+    color: #fff !important;
+}
+
+.inheritance-box .form-group input:focus,
+.inheritance-box .heir-item input:focus {
+    border-color: #d9bd7c !important;
+    box-shadow: 0 0 0 3px rgba(217, 189, 124, .12) !important;
+}
+
+/* بطاقات الورثة */
+.inheritance-box .heir-item {
+    background: rgba(255, 255, 255, .035) !important;
+    border-color: #344a4b !important;
+}
+
+.inheritance-box .heir-item:hover {
+    background: rgba(217, 189, 124, .07) !important;
+    border-color: #a68b55 !important;
+}
+
+/* الفواصل */
+.inheritance-box .heirs-section h4 {
+    border-bottom-color: rgba(217, 189, 124, .4) !important;
+}
+
+/* زر الحساب */
+.inheritance-box .calc-btn {
+    background: linear-gradient(
+        135deg,
+        #d9bd7c,
+        #b49350
+    ) !important;
+    color: #142522 !important;
+}
+
+.inheritance-box .calc-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #ead49c,
+        #c4a45e
+    ) !important;
+}
+
+/* صندوق النتائج */
+.inheritance-box .result-box,
+.inheritance-box #result {
+    background: #101d27 !important;
+    border-color: #6c654d !important;
+}
+
+/* صفوف النتائج */
+.inheritance-box .result-row {
+    color: #edf2ed !important;
+    border-bottom-color: #293a40 !important;
+}
+
+.inheritance-box .result-row:last-child,
+.inheritance-box .total-row {
+    color: #d9bd7c !important;
+    border-top-color: #8c7749 !important;
+}
+/* =========================================
+   تحسين المسافات الجانبية على الموبايل
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* حاسبة المواريث */
+    .inheritance-box {
+        width: calc(100% - 20px) !important;
+        margin: 18px auto !important;
+        padding: 25px 14px !important;
+        border-radius: 20px;
+    }
+  
+    /* حاسبة الزكاة */
+    .zakat-container {
+        width: calc(100% - 20px) !important;
+        margin: 18px auto 35px !important;
+        padding: 25px 14px !important;
+        border-radius: 20px;
+    }
+
+    /* الفاصل بين الحاسبتين */
+    .zakat-divider {
+        width: calc(100% - 35px) !important;
+        margin: 40px auto !important;
+    }
+}
+/* =========================================
+   تكبير وتحسين حاسبة الزكاة فقط
+========================================= */
+
+.zakat-container {
+    width: calc(100% - 30px) !important;
+    max-width: 960px !important;
+    padding: 45px 38px !important;
+    margin: 35px auto 70px !important;
+    border-radius: 26px !important;
+}
+
+/* توسيع المساحة بين العنوان والأقسام */
+.zakat-header {
+    margin-bottom: 42px !important;
+}
+
+/* الأيقونة */
+.zakat-icon {
+    width: 100px !important;
+    height: 100px !important;
+    margin-bottom: 22px !important;
+}
+
+/* أزرار أنواع الزكاة */
+.zakat-types {
+    gap: 14px !important;
+    margin-bottom: 38px !important;
+}
+
+.zakat-types button {
+    min-height: 68px;
+    padding: 16px 10px !important;
+}
+
+/* مساحة النماذج */
+#zakat-form-container {
+    padding: 5px 3px;
+}
+
+#zakat-form-container .form-group {
+    margin-bottom: 25px !important;
+}
+
+/* زر الحساب */
+.zakat-calc-btn {
+    padding: 19px !important;
+    margin-top: 24px !important;
+}
+
+/* النتيجة */
+.zakat-result {
+    padding: 30px !important;
+    margin-top: 35px !important;
+}
+
+/* =========================================
+   Compact Layout - Zakat Calculator
+========================================= */
+
+/* تقليل العرض والحجم العام */
+.zakat-container {
+    width: calc(100% - 35px) !important;
+    max-width: 850px !important;
+    padding: 28px 30px 23px !important;
+    margin: 25px auto 45px !important;
+    border-radius: 17px !important;
+}
+
+/* تقليل الفراغ حول العنوان */
+.zakat-header {
+    margin-bottom: 20px !important;
+}
+
+.zakat-icon {
+    width: 78px !important;
+    height: 78px !important;
+    margin-bottom: 8px !important;
+}
+
+/* الأزرار أقرب وأقل ارتفاعًا */
+.zakat-types {
+    margin-top: 8px !important;
+    margin-bottom: 20px !important;
+    gap: 11px !important;
+}
+
+.zakat-types button {
+    min-height: 55px !important;
+    padding: 11px 7px !important;
+}
+
+/* تقليل الفراغات بين حقول الإدخال */
+#zakat-form-container {
+    padding: 0 2px !important;
+}
+
+#zakat-form-container .form-group {
+    margin-bottom: 15px !important;
+}
+
+#zakat-form-container label {
+    margin-bottom: 7px !important;
+}
+
+#zakat-form-container input:not([type="checkbox"]),
+#zakat-form-container select {
+    padding: 11px 13px !important;
+}
+
+/* زر الحساب */
+.zakat-calc-btn {
+    padding: 15px !important;
+    margin-top: 16px !important;
+}
+
+/* النتيجة */
+.zakat-result {
+    margin-top: 22px !important;
+    padding: 20px !important;
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+    .zakat-container {
+        width: calc(100% - 20px) !important;
+        padding: 23px 15px 19px !important;
+        margin: 20px auto 35px !important;
+    }
+
+    .zakat-icon {
+        width: 72px !important;
+        height: 72px !important;
+    }
+
+    .zakat-header {
+        margin-bottom: 16px !important;
+    }
+
+    .zakat-types {
+        gap: 9px !important;
+        margin-bottom: 18px !important;
+    }
+}
+
+
+
+
+
+
+@media (max-width: 600px) {
+    .dhikr-scoped-wrapper {
+        width: calc(100% - 24px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* عزل كامل للمساحة دون فرض أي لون خلفية محيط */
+.quiz-scoped-wrapper {
+    box-sizing: border-box;
+ font-family: 'Amiri', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: transparent; /* يأخذ خلفية موقعك تلقائياً */
+}
+
+.quiz-scoped-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-weight: 400; /* خط متناسق واضح وعصري */
+    letter-spacing: -0.3px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+     font-family: 'Amiri', serif;
+}
+
+/* كارد العرض الرئيسي - تصميم زجاجي عصري مدمج مع موقعك */
+.quiz-scoped-wrapper .quiz-card-container {
+    background: rgba(15, 15, 15, 0.75); /* تأثير زجاجي شفاف فاخر */
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.2); /* إطار ذهبي نحيف للغاية */
+    border-radius: 24px; /* زوايا دائرية مرنة وحديثة */
+    width: 100%;
+    max-width: 600px; /* زيادة عرض الكارد ليتناسب مع الخطوط الأكبر */
+    padding: 40px 35px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+/* منع التداخل والظهور العشوائي للأسئلة */
+.quiz-scoped-wrapper .quiz-zone-hidden { 
+    display: none !important; 
+}
+
+/* العنوان الرئيسي الفخم */
+.quiz-scoped-wrapper .quiz-main-title {
+    color: #d4af37;
+    font-size: 28px; /* تكبير العنوان */
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+     font-family: 'Amiri', serif;
+}
+
+/* لوحة أعلى نتيجة */
+.quiz-scoped-wrapper .quiz-stats-board {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+}
+.quiz-scoped-wrapper .stat-box {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: rgba(212, 175, 55, 0.9);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 20px; /* تكبير خط أعلى نتيجة */
+    font-weight: 500;
+ font-family: 'Amiri', serif;
+}
+
+/* شبكة أزرار الأقسام */
+.quiz-scoped-wrapper .quiz-categories-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* الأزرار الأربعة الرئيسية */
+.quiz-scoped-wrapper .quiz-btn {
+    background-color: rgba(25, 25, 25, 0.6);
+    color: #f0f0f0;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 22px 15px; /* زيادة مساحة الضغط */
+    font-size: 23px; /* تكبير نصوص أزرار الأقسام */
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+     font-family: 'Amiri', serif;
+}
+
+/* تأثيرات النيون الزجاجية للأقسام */
+.quiz-scoped-wrapper .neon-gold { border-color: rgba(212, 175, 55, 0.35); color: #d4af37; }
+.quiz-scoped-wrapper .neon-gold:hover { background: rgba(212, 175, 55, 0.12); color: #fff; border-color: #d4af37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+
+.quiz-scoped-wrapper .neon-cyan { border-color: rgba(0, 240, 255, 0.35); color: #00f0ff; }
+.quiz-scoped-wrapper .neon-cyan:hover { background: rgba(0, 240, 255, 0.12); color: #fff; border-color: #00f0ff; box-shadow: 0 0 20px rgba(0, 240, 255, 0.3); }
+
+.quiz-scoped-wrapper .neon-purple { border-color: rgba(189, 0, 255, 0.35); color: #bd00ff; }
+.quiz-scoped-wrapper .neon-purple:hover { background: rgba(189, 0, 255, 0.12); color: #fff; border-color: #bd00ff; box-shadow: 0 0 20px rgba(189, 0, 255, 0.3); }
+
+.quiz-scoped-wrapper .neon-green { border-color: rgba(57, 255, 20, 0.35); color: #39ff14; }
+.quiz-scoped-wrapper .neon-green:hover { background: rgba(57, 255, 20, 0.12); color: #fff; border-color: #39ff14; box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
+
+/* منطقة اللعب */
+#quiz-game-zone, #quiz-result-zone {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.quiz-scoped-wrapper .quiz-zone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    color: #aaa;
+    font-size: 20px; /* تكبير نص رأس الصفحة */
+     font-family: 'Amiri', serif;
+}
+
+/* العداد التنازلي الدائري */
+.quiz-scoped-wrapper .quiz-timer {
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 50%;
+    color: #00f0ff;
+    font-size: 20px;
+    font-weight: bold;
+ font-family: 'Amiri', serif;
+}
+.quiz-scoped-wrapper .quiz-timer.time-warning {
+    border-color: rgba(255, 49, 49, 0.7);
+    color: #ff3131;
+    animation: neon-pulse-red 0.6s infinite alternate;
+}
+
+@keyframes neon-pulse-red {
+    from { box-shadow: 0 0 2px rgba(255, 49, 49, 0.1); }
+    to { box-shadow: 0 0 12px rgba(255, 49, 49, 0.4); }
+}
+
+/* بطاقات مستوى الصعوبة */
+.quiz-scoped-wrapper .diff-tag { padding: 4px 12px; border-radius: 30px; font-size: 13px; color: #fff; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); font-weight: 500; }
+.quiz-scoped-wrapper .diff-easy { color: #39ff14; border-color: rgba(57, 255, 20, 0.35); background: rgba(57, 255, 20, 0.04); }
+.quiz-scoped-wrapper .diff-medium { color: #00f0ff; border-color: rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.04); }
+.quiz-scoped-wrapper .diff-hard { color: #ff3131; border-color: rgba(255, 49, 49, 0.35); background: rgba(255, 49, 49, 0.04); }
+
+/* خط الكتابة للسؤال */
+.quiz-scoped-wrapper #quiz-question-text { 
+    color: #fff; 
+    margin-bottom: 25px; 
+    font-size: 23px; /* تكبير خط السؤال بشكل واضح ومريح جداً */
+    line-height: 1.6;
+    font-weight: 500;
+    direction: rtl; 
+    text-align: center;
+     font-family: 'Amiri', serif;
+}
+
+.quiz-scoped-wrapper .quiz-options-vertical { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+
+/* أزرار الخيارات المفصلة */
+.quiz-scoped-wrapper .quiz-opt-btn {
+    background: rgba(255, 255, 255, 0.02);
+    color: #e0e0e0;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 18px 22px; /* زيادة سماكة أزرار الخيارات */
+    text-align: right;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 20px; /* تكبير نصوص الخيارات لسهولة الاختيار والقرأة */
+    direction: rtl;
+    font-weight: 400;
+     font-family: 'Amiri', serif;
+}
+.quiz-scoped-wrapper .quiz-opt-btn:hover:not([disabled]) {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+}
+
+/* وميض ناعم ومودرن عند إظهار الإجابات */
+.quiz-scoped-wrapper .quiz-opt-btn.correct-glow {
+    background: rgba(57, 255, 20, 0.05) !important;
+    border-color: rgba(57, 255, 20, 0.6) !important;
+    color: #39ff14 !important;
+    font-weight: 500;
+}
+.quiz-scoped-wrapper .quiz-opt-btn.wrong-glow {
+    background: rgba(255, 49, 49, 0.05) !important;
+    border-color: rgba(255, 49, 49, 0.6) !important;
+    color: #ff3131 !important;
+    font-weight: 500;
+}
+
+/* زر التحكم السفلي */
+.quiz-scoped-wrapper .quiz-action-btn {
+    background: #d4af37; 
+    color: #000; 
+    border: none; 
+    padding: 16px;
+    font-size: 20px; /* تكبير زر التالي */
+    font-weight: 600; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    width: 100%;
+     font-family: 'Amiri', serif;
+}
+.quiz-scoped-wrapper .quiz-action-btn:disabled { background: rgba(255,255,255,0.03); color: #555; border: 1px solid rgba(255,255,255,0.01); cursor: not-allowed; }
+
+/* شاشة النتيجة */
+.quiz-scoped-wrapper .result-title { color: #d4af37; margin-bottom: 12px; font-size: 30px; font-weight: 600;  font-family: 'Amiri', serif; }
+.quiz-scoped-wrapper .result-score { color: #b0b0b0; font-size: 30px; margin-bottom: 12px;  font-family: 'Amiri', serif;}
+.quiz-scoped-wrapper #quiz-final-score { color: #39ff14; font-size: 32px; font-weight: 600;  font-family: 'Amiri', serif; }
+
+/* زر الرستة السفلي */
+.quiz-scoped-wrapper .quiz-footer-reset-zone {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+.quiz-scoped-wrapper .quiz-clear-data-btn {
+    background: transparent;
+    color: rgba(255, 49, 49, 0.6);
+    border: 1px solid rgba(255, 49, 49, 0.25);
+    padding: 10px 22px;
+    font-size: 18px; /* تكبير نسبي لزر الرستة */
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+     font-family: 'Amiri', serif;
+}
+.quiz-scoped-wrapper .quiz-clear-data-btn:hover {
+    color: #ff3131;
+    border-color: rgba(255, 49, 49, 0.5);
+    background: rgba(255, 49, 49, 0.04);
+}
+/* =======================================================
+   🌟 أكواد التوافقية الشاملة مع جميع الشاشات والهواتف 🌟
+   ======================================================= */
+
+/* الشاشات المتوسطة والأجهزة اللوحية (Tablets) */
+@media screen and (max-width: 768px) {
+    .quiz-scoped-wrapper .quiz-card-container {
+        max-width: 90%; /* جعل الكارد يأخذ مساحة مرنة من الشاشة */
+        padding: 30px 20px; /* تقليل الفراغات الداخلية */
+    }
+    
+    .quiz-scoped-wrapper .quiz-main-title {
+        font-size: 24px; /* تصغير نسبي للعنوان الرئيسي */
+    }
+
+    .quiz-scoped-wrapper #quiz-question-text {
+        font-size: 19px; /* ضبط حجم خط السؤال */
+    }
+}
+
+/* الشاشات الصغيرة جداً والهواتف الذكية (Smartphones) */
+@media screen and (max-width: 480px) {
+    .quiz-scoped-wrapper {
+        padding: 12px; /* تقليل الحواف الخارجية المحيطة بالصفحة */
+    }
+
+    .quiz-scoped-wrapper .quiz-card-container {
+        max-width: 100%; /* جعل الكارد يملأ الشاشة بالكامل بشكل شيك */
+        padding: 25px 15px; /* تضييق المساحات داخل الكارد */
+        border-radius: 16px; /* جعل زوايا الكارد أنعم على الموبايل */
+    }
+
+    .quiz-scoped-wrapper .quiz-main-title {
+        font-size: 22px; /* تصغير العنوان ليناسب شاشات الموبايل الضيقة */
+        margin-bottom: 8px;
+    }
+
+    /* ❗ تحويل شبكة الأزرار الأربعة إلى ترتيب عمودي تحت بعضها لسهولة اللمس ❗ */
+    .quiz-scoped-wrapper .quiz-categories-grid {
+        grid-template-columns: 1fr; /* إلغاء النظام المزدوج وجعله عموداً واحداً */
+        gap: 12px; /* مسافة مريحة بين الأزرار */
+    }
+
+    .quiz-scoped-wrapper .quiz-btn {
+        padding: 16px 12px; /* ضبط حجم أزرار الأقسام لسهولة الضغط بالإصبع */
+        font-size: 19px; /* حجم خط مناسب للأزرار */
+    }
+
+    .quiz-scoped-wrapper #quiz-question-text {
+        font-size: 17px; /* تصغير خط السؤال لئلا يأخذ أسطر كثيرة */
+        margin-bottom: 20px;
+    }
+
+    .quiz-scoped-wrapper .quiz-opt-btn {
+        padding: 14px 16px; /* ضبط حجم أزرار خيارات الإجابة */
+        font-size: 15px; /* حجم خط خيارات الإجابة مريح جداً للعين */
+    }
+
+    .quiz-scoped-wrapper .quiz-action-btn {
+        padding: 14px; /* حجم زر (السؤال التالي) */
+        font-size: 15px;
+    }
+
+    .quiz-scoped-wrapper .stat-box {
+        font-size: 13px; /* تصغير خط لوحة أعلى نتيجة */
+        padding: 5px 12px;
+    }
+}
+
+/* الأزرار البيضاوية الفخمة المطابقة لصورتك */
+.dhikr-box .dhikr-secondary-btn {
+    display: block; width: 100%; max-width: 280px; margin: 12px auto; padding: 14px;
+    font-size: 16px; font-weight: 500; color: #d4af37; background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 30px; cursor: pointer; transition: all 0.3s ease;
+}
+.dhikr-box .dhikr-secondary-btn:hover { background: rgba(212, 175, 55, 0.1); border-color: #d4af37; }
+
+/* أزرار الأذكار المضافة بداخل القائمة المنسدلة */
+#my-favorites-buttons-zone { width: 100%; max-width: 280px; margin: 10px auto; display: flex; flex-direction: column; gap: 10px; }
+.dhikr-box .fav-zone-hidden { display: none !important; }
+
+.dhikr-box .custom-added-zekr-btn {
+    width: 100%; padding: 12px 18px; background: rgba(0, 240, 255, 0.03); border: 1px solid rgba(0, 240, 255, 0.25);
+    color: #00f0ff; font-size: 15px; font-weight: 500; border-radius: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;
+}
+.dhikr-box .custom-added-zekr-btn:hover { background: rgba(0, 240, 255, 0.08); border-color: #00f0ff; }
+.dhikr-box .zekr-badge-count { background: rgba(255, 255, 255, 0.08); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+
+/* 🔒 فئة السحر البرمجي لإخفاء الكارد الثاني تماماً لحين استدعائه 🔒 */
+.slide-scoped-wrapper .fav-card-hidden, 
+.dhikr-scoped-wrapper .fav-card-hidden {
+    display: none !important;
+}
+
+/* 🌟 تصميم زرار العودة المودرن الشيك جداً المضاف حديثاً 🌟 */
+.dhikr-box .dhikr-back-btn {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 15px auto 5px auto;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #8e93a3; /* لون رمادي هادئ ومودرن */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.dhikr-box .dhikr-back-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dhikr-box #tasbihBtn, .dhikr-box #favTasbihBtn { margin-bottom: 8px; }
+.dhikr-box #resetBtn, .dhikr-box #favResetBtn { margin-top: 15px; background: transparent; border: none; color: #555c6d; cursor: pointer; font-size: 14px; }
+.dhikr-box #resetBtn:hover, .dhikr-box #favResetBtn:hover { color: #ff3131; }
+/* =======================================================
+   🌟 تنسيق الدائرة والرقم النيوني لكارد الذكر المفضل المنفصل 🌟
+   ======================================================= */
+
+/* جعل حاوية الدائرة نسبية ليتوسطها الرقم بالملي */
+#custom-fav-card .circle-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+}
+
+/* ضبط لون الدائرة الـ SVG الخلفية والمتحركة بلمسة زرقاء نيوني فخمة */
+#custom-fav-card .progress-ring-bg {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.05); /* إطار خلفي خافت جداً */
+    stroke-width: 6px;
+}
+
+#custom-fav-card #favProgressCircle {
+    fill: transparent;
+    stroke: #00f0ff; /* لون تعبئة العداد أزرق نيوني ساحر */
+    stroke-width: 6px;
+    stroke-linecap: round;
+    transform: rotate(-90deg); /* تدوير بدء العداد من الأعلى */
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5)); /* توهج نيون ناعم لخط الدائرة */
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+/* 🎯 روعة وضع وتكثير الرقم في نص الدائرة تماماً 🎯 */
+#custom-fav-card #fav-count {
+  position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--text-pure);
+    font-weight: 500;
+}
+
+/* تنسيق زر التسبيح البيضاوي الخاص بالذكر المفضل (أزرق نيوني فخم ومطفي) */
+#custom-fav-card #favTasbihBtn {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 20px auto 12px auto;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00f0ff; /* خط أزرق */
+    background: rgba(0, 240, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.35); /* إطار أزرق نيوني رفيع جداً */
+    border-radius: 30px; /* تصميم بيضاوي مطابق لصورتك الأصلي */
+    cursor: pointer;
+    font-family: inherit;
+}
+#custom-fav-card #favTasbihBtn:hover {
+    background: #00f0ff;
+    color: #000000;
+    font-weight: bold;
+}
+
+@import url(https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap);
+.quran-badge,.quran-video-title,.quran-intro-title{
+    font-family: 'Plus Jakarta Sans', 'Amiri', serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+.dhikr-box {
+    background: #0c1126;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    margin: 60px auto;
+    max-width: 450px;
+
+}
+
+.dhikr-box h4 {
+    color: var(--text-pure);
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+}
+
+.circle-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 30px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    width: 140px;
+    height: 140px;
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 6;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s;
+}
+
+#count {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    color: var(--text-pure);
+    font-weight: 700;
+}
+
+#tasbihBtn {
+    background: linear-gradient(135deg, #E5C158 0%, #B8860B 100%);
+    color: #060919;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    transition: all 0.2s ease;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    display: block;
+}
+
+#tasbihBtn:active {
+    transform: scale(0.96);
+}
+
+#resetBtn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+#resetBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-pure);
+}
+/* تنسيق زر المشاركة الذكي أسفل الدائرة */
+.dhikr-share-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.dhikr-share-btn {
+    background-color: #f0f4f8;
+    color: #2980b9;
+    border: 1px dashed #3498db;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.dhikr-share-btn:hover {
+    background-color: #e1f5fe;
+    transform: translateY(-1px);
+}
+
+/* تنسيق إضافي لزر التصفير لتمييزه */
+.dhikr-reset-danger-btn {
+    background-color: #fff5f5;
+    color: #e74c3c;
+    border: 1px solid #fed7d7;
+    margin-top: 15px;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.dhikr-reset-danger-btn:hover {
+    background-color: #fed7d7;
+}
+
+
+:root {
+    --bg-main: #060919;
+    --bg-card: rgba(18, 24, 49, 0.6);
+    --bg-card-hover: rgba(28, 36, 73, 0.8);
+    --gold: #D4AF37;
+    --gold-glow: rgba(212, 175, 55, 0.3);
+    --text-pure: #FFFFFF;
+    --text-muted: #94A3B8;
+    --text-desc: #CBD5E1;
+    --border-color: rgba(212, 175, 55, 0.2);
+}
+
+
+/* =========================================
+   AL-ATHAR | ELEGANT ISLAMIC PREMIUM
+   Modern Luxury Interface
+   ========================================= */
+
+.tools-intro-section {
+    direction: rtl;
+    width: min(1120px, calc(100% - 36px));
+    margin: 34px auto 28px;
+    color: #f2f4f1;
+    isolation: isolate;
+}
+
+/* ===== Welcome Panel ===== */
+
+.tools-intro-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 25px 30px;
+    text-align: center;
+    border: 1px solid rgba(189, 170, 120, .20);
+    border-radius: 24px;
+    background:
+        linear-gradient(125deg, #122b2b, #14232c 55%, #101b28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+/* شارة الترحيب */
+.tools-intro-kicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 17px;
+    margin-bottom: 13px;
+    border: 1px solid rgba(205, 183, 127, .28);
+    border-radius: 30px;
+    background: rgba(205, 183, 127, .07);
+    color: #d9c38e;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* العنوان */
+.tools-intro-panel h1 {
+    margin: 0 0 12px;
+    color: #ead7a9;
+    font-family: 'Amiri', serif;
+    font-size: clamp(32px, 4vw, 43px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* الوصف */
+.tools-intro-panel p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #c2cecb;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+/* الزخرفة */
+.tools-intro-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 19px;
+}
+
+.tools-intro-ornament i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c9ad70;
+    opacity: .7;
+}
+
+.tools-intro-ornament i:nth-child(2) {
+    width: 30px;
+    height: 2px;
+    border-radius: 5px;
+}
+
+/* ===== Tools Grid ===== */
+
+.tools-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 17px;
+}
+
+/* الكارت */
+.tool-shortcut {
+    --shortcut-accent: #d9bd7c;
+    --shortcut-tint: rgba(217, 189, 124, .08);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 14px;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 105px;
+    padding: 17px 15px;
+
+    direction: rtl;
+    overflow: hidden;
+
+    color: #f4f4ef !important;
+    text-decoration: none !important;
+
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 19px;
+
+    background: linear-gradient(
+        145deg,
+        #1b3040,
+        #142433
+    );
+
+    box-shadow: 0 7px 19px rgba(0, 0, 0, .16);
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* إزالة اللمعة القديمة */
+.tool-shortcut::before {
+    display: none;
+}
+
+/* التفاعل */
+.tool-shortcut:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(
+        in srgb,
+        var(--shortcut-accent) 55%,
+        transparent
+    );
+    background: linear-gradient(145deg, #203847, #172b3b);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .2);
+}
+
+.tool-shortcut:focus-visible {
+    outline: 2px solid var(--shortcut-accent);
+    outline-offset: 3px;
+}
+
+/* ألوان الأدوات */
+.tool-shortcut--inheritance {
+    --shortcut-accent: #dfc58d;
+    --shortcut-tint: rgba(223, 197, 141, .09);
+}
+
+.tool-shortcut--zakat {
+    --shortcut-accent: #e9c66e;
+    --shortcut-tint: rgba(233, 198, 110, .09);
+}
+
+.tool-shortcut--dhikr {
+    --shortcut-accent: #7bd3b5;
+    --shortcut-tint: rgba(123, 211, 181, .09);
+}
+
+.tool-shortcut--quiz {
+    --shortcut-accent: #83d6e7;
+    --shortcut-tint: rgba(131, 214, 231, .09);
+}
+
+/* الأيقونة */
+.tool-shortcut-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+
+    color: var(--shortcut-accent);
+    border: 1px solid color-mix(
+        in srgb,
+        var(--shortcut-accent) 30%,
+        transparent
+    );
+
+    border-radius: 15px;
+    background: var(--shortcut-tint);
+    box-shadow: none;
+}
+
+.tool-shortcut-icon svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+}
+
+/* النصوص */
+.tool-shortcut-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+    text-align: right;
+}
+
+/* عنوان الأداة */
+.tool-shortcut-copy strong {
+    color: #f1eee5;
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* وصف الأداة */
+.tool-shortcut-copy small {
+    color: #bac7c8;
+    font-family: 'Cairo', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* السهم */
+.tool-shortcut-arrow {
+    color: var(--shortcut-accent);
+    font-size: 19px;
+    line-height: 1;
+    opacity: .8;
+    transition: transform .25s ease;
+}
+
+.tool-shortcut:hover .tool-shortcut-arrow {
+    transform: translateX(-4px);
+}
+
+/* موضع الأدوات */
+#inheritance-section,
+#zakat-section,
+#zekr,
+#comp {
+    scroll-margin-top: 22px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== Tablet ===== */
+
+@media (max-width: 900px) {
+    .tools-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== Mobile ===== */
+
+@media (max-width: 600px) {
+    .tools-intro-section {
+        width: calc(100% - 24px);
+        margin: 20px auto 23px;
+    }
+
+    .tools-intro-panel {
+        padding: 26px 15px 21px;
+        border-radius: 19px;
+    }
+
+    .tools-intro-kicker {
+        font-size: 11px;
+        margin-bottom: 9px;
+    }
+
+    .tools-intro-panel h1 {
+        font-size: 31px;
+    }
+
+    .tools-intro-panel p {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .tools-intro-ornament {
+        margin-top: 13px;
+    }
+
+    .tools-shortcuts {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 13px;
+    }
+
+    .tool-shortcut {
+        grid-template-columns: 44px minmax(0, 1fr) 13px;
+        gap: 11px;
+        min-height: 84px;
+        padding: 12px 14px;
+        border-radius: 15px;
+    }
+
+    .tool-shortcut-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+    }
+
+    .tool-shortcut-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .tool-shortcut-copy strong {
+        font-size: 19px;
+    }
+
+    .tool-shortcut-copy small {
+        font-size: 10px;
+    }
+
+    .tool-shortcut-arrow {
+        font-size: 17px;
+    }
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 360px) {
+    .tool-shortcut {
+        grid-template-columns: 39px minmax(0, 1fr) 12px;
+        padding: 10px;
+    }
+
+    .tool-shortcut-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .tool-shortcut-copy strong {
+        font-size: 17px;
+    }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .tool-shortcut,
+    .tool-shortcut-arrow {
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .tool-shortcut,
+    .tool-shortcut-arrow {
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+/* إخفاء الأدوات عند فتح الموقع */
+#inheritance-section,
+#zakat-section,
+#zekr,
+#comp {
+    display: none !important;
+}
+
+/* إظهار الأداة المختارة فقط */
+#inheritance-section.is-active,
+#zakat-section.is-active,
+#zekr.is-active {
+    display: block !important;
+}
+
+/* المسابقة الأصلية تستخدم Flex */
+#comp.is-active {
+    display: flex !important;
+}
+
+/* إخفاء الفاصل إلا عند فتح الزكاة */
+#zakat-divider {
+    display: none !important;
+}
+
+#zakat-divider.is-active {
+    display: block !important;
+}
+
+/* زر العودة للأدوات */
+.tools-back-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 20px auto 12px;
+    padding: 10px 22px;
+    border: 1px solid rgba(217,189,124,.5);
+    border-radius: 30px;
+    background: linear-gradient(135deg,#142a2b,#101d29);
+    color: #d9bd7c;
+    font-family: 'Amiri',serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.tools-back-button:hover {
+    background: #d9bd7c;
+    color: #142522;
+    transform: translateY(-2px);
+}
+
+/* ضبط موضع الأدوات */
+#inheritance-section,
+#zakat-section,
+#zekr,
+#comp {
+    scroll-margin-top: 18px;
+}

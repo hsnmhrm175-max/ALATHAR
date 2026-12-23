@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7403580838932330">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- العناوين والوصف الأساسي للسيو لجوجل -->
+<title>محمد صديق المنشاوي | المصحف المجود كاملًا وتلاوات القرآن الكريم</title>
+<meta name="description" content="استمع إلى المصحف المجود كاملًا بصوت الشيخ محمد صديق المنشاوي، واكتشف تلاوات القرآن الكريم مع إمكانية البحث عن السور والاستماع إليها عبر الإنترنت.">
+
+
+    <!-- استدعاء خط Cairo الفخم من جوجل بشكل صحيح -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/min.css">
+</head>
+
+<body class="bg-dark text-white">
+
+   
+        
+    <div class="container text-center">
+        
+        <!-- زرار عملاق القراء الجديد -->
+        <div class="title-container mb-2">
+            <div class="btn-title">عملاق القراء</div>
+        </div>
+
+        <div class="btn-gold-frame mb-3" id="btn">
+            <div class="rotating-square-1"></div>
+            <div class="rotating-square-2"></div>
+            <div class="glass-shine"></div>
+            <img src="img/Screenshot_٢٠٢٦٠٥١٢-١٤١٩٣٨~2.png" class="stre mb-3" alt="الشيخ المنشاوي">
+            <div class="click-hint">
+                <div class="pulse-ring"></div>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="#0A0A0A" ><path d="M8 5v14l11-7z"/></svg>
+                <span class="rent">اضغط باستمرار</span>
+            </div>
+        </div>
+
+        <div class="card-byod mb-5 mt-3">
+            <p id="wisdom" class="fs-3 p-4"></p>
+            <h3 class="name">محمد صديق المنشاوي</h3>
+            <p class="subtitle">الحنجرة الذهبية</p>
+            
+            
+        </div>
+
+        <audio id="song" src="4_دقائق_من_الجمال_و_الابداع_للقارئ_الشيخ_محمد_صديق_المنشاوي_من_سورة.mp3"></audio>
+        
+        <div class="btn-murattal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+     📖 المصحف المجود
+            1.8 GB
+        </div>
+
+        <a href="https://mp3quran.net" class="btn-tilawa">حمل التلاوة كاملة </a>
+
+        <p class="min">أو استمع الآن</p>
+
+        <!-- خانة البحث المودرن الذكية عن السور -->
+        <div class="search-container mb-4">
+            <div class="search-box-wrapper">
+                <input type="text" id="surahSearch" placeholder="ابحث عن اسم السورة الآن..." oninput="searchSurah()">
+                <span class="search-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FEDB37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+            </div>
+        </div>
+
+        <div class="surahs">
+            <div class="surah-page">
+                <div class="surah-list" id="surahList">
+                    <!-- السور هتتحط هنا بالـ JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التحكم المودرن المطور كلياً - بطاقة تشغيل عائمة زجاجية حديثة ومبتكرة -->
+        <div id="playerBar" class="modern-player-card">
+            <!-- الأيقونة الدائرية النابضة -->
+            <div class="modern-avatar-wrapper" id="modernAvatar">📖</div>
+            
+            <!-- معلومات السورة المشتغلة حالياً والعداد الزمني -->
+            <div class="modern-player-info">
+                <div id="nowPlaying" class="modern-player-title">جاري تشغيل السورة</div>
+                <div class="modern-player-time">
+                    <span id="currentTimeDisplay">00:00</span>
+                    <span style="color: rgba(255,255,255,0.3); margin: 0 3px;">/</span>
+                    <span id="totalTimeDisplay">00:00</span>
+                </div>
+            </div>
+            
+            <!-- أزرار التحكم المصغرة للمشغل المودرن -->
+            <div class="modern-player-controls">
+                <!-- زر السورة السابقة -->
+                <button class="modern-ctrl-btn" onclick="window.prevSurah()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                
+                <!-- زر التشغيل والإيقاف المؤقت الرئيسي -->
+                <button class="modern-ctrl-btn main-play" onclick="window.togglePlay()">
+                    <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                
+                <!-- زر السورة التالية -->
+                <button class="modern-ctrl-btn" onclick="window.nextSurah()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6zm9-12h2v12h-2z"/></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="quranPlayer"></audio>
+
+
+    
+<div id="customLangWrapper" style="position:fixed; bottom:16px; left:16px; z-index:99999999;">
+
+    <button type="button" id="customLangBtn"
+        onclick="toggleLanguageMenu()"
+        style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:48px;
+        height:48px;
+        padding:0;
+        background:linear-gradient(135deg, rgba(15,35,80,.95), rgba(10,22,52,.98));
+        border:1.5px solid rgba(212,175,55,.65);
+        border-radius:50%;
+        color:#f6d574;
+        cursor:pointer;
+        box-shadow:0 10px 28px rgba(8,18,45,.45);
+        backdrop-filter:blur(16px);
+        -webkit-backdrop-filter:blur(16px);
+        transition:all .3s ease;
+        "
+        onmouseover="this.style.transform='translateY(-4px) scale(1.06)'; this.style.background='linear-gradient(135deg,#d4af37,#f3d06b)'; this.style.color='#0a1634'; this.querySelector('.globe-svg').style.transform='rotate(180deg)';"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.background='linear-gradient(135deg,rgba(15,35,80,.95),rgba(10,22,52,.98))'; this.style.color='#f6d574'; this.querySelector('.globe-svg').style.transform='rotate(0deg)';">
+
+        <svg class="globe-svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"
+            style="width:23px;height:23px;transition:transform .6s ease;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+    </button>
+
+    <!-- قائمة اختيار اللغة -->
+    <div id="languageMenu" style="
+        display:none;
+        position:absolute;
+        bottom:60px;
+        left:0;
+        width:165px;
+        padding:7px;
+        background:linear-gradient(145deg,#142344,#0a1634);
+        border:1px solid rgba(212,175,55,.65);
+        border-radius:14px;
+        box-shadow:0 12px 30px rgba(0,0,0,.4);
+        direction:rtl;
+    ">
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('ar')">
+            <span class="lang-name">العربية</span>
+            <span class="lang-code">AR</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('en')">
+            <span class="lang-name">English</span>
+            <span class="lang-code">EN</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('fr')">
+            <span class="lang-name">Français</span>
+            <span class="lang-code">FR</span>
+        </button>
+
+    </div>
+</div>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+/* قائمة اللغات - Compact Premium Design */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+/* أزرار اللغات */
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* اسم اللغة */
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* اختصار اللغة */
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+/* تأثير المرور */
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+/* الخط الأميري لقائمة اللغات */
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* اختصارات اللغات تظل عصرية */
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+</style>
+
+    <script src="js/java.js" defer></script>
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script>
+    const classTranslationData = {
+    // 1. الواجهة العلوية وبنر البداية (تم تخسيس الكلمات جداً للتصميم)
+    ".btn-title": { 
+        en: "Top Reciter", 
+        fr: "Top Récitateur" 
+    },
+    ".click-hint span": { 
+        en: "Hold to Listen", 
+        fr: "Maintenir" 
+    },
+
+    // 2. بطاقة التعريف الأساسية للشيخ (Card)
+    ".name": { en: "M. Siddiq Al-Minshawi", fr: "M. Siddiq Al-Minshawi" },
+    ".subtitle": { en: "Golden Throat", fr: "Gorge d'Or" },
+
+    // 3. شبكة الإحصائيات المدمجة بالبطاقة
+    ".stats-row .stat-box": [
+        { statText: { en: "Listeners", fr: "Auditeurs" } },
+        { statText: { en: "Recitations", fr: "Récitations" } }
+    ],
+
+    // 4. أزرار وروابط التحميل والاستماع
+    ".btn-murattal .icon": { en: "📖 Mujawwad", fr: "📖 Mujawwad" },
+    ".btn-tilawa": { en: "Download Now", fr: "Télécharger" },
+    ".min": { en: "Or listen online.", fr: "Ou écouter en ligne." },
+    "#surahSearch": { 
+        placeholder: { en: "Search Surah...", fr: "Chercher Sourate..." } 
+    },
+
+  
+};
+const langOrder = { ar: "en", en: "fr", fr: "ar" };
+const labelTxt = { ar: "English", en: "Français", fr: "العربية" };
+
+function updateLanguage(lang) {
+    // تثبيت اتجاه الصفحة بالكامل من اليمين دائماً لجميع اللغات لحماية أزرارك وتصميمك
+    document.documentElement.dir = "rtl";
+    document.documentElement.lang = lang;
+
+    // 1. ترجمة العناصر الفردية المباشرة بناءً على الفئات (Classes)
+    Object.keys(classTranslationData).forEach(selector => {
+        const data = classTranslationData[selector];
+        if (Array.isArray(data) || selector === "#surahSearch") return; 
+
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(element => {
+            if (element) {
+                // استثناء صارم لقائمة السور العربية من الحفظ أو التعديل تلافياً لمسحها
+                if (element.closest('#surahList')) return;
+
+                if (!element.getAttribute('data-ar-content')) {
+                    element.setAttribute('data-ar-content', element.innerHTML);
+                }
+                
+                if (lang === 'ar') {
+                    element.innerHTML = element.getAttribute('data-ar-content');
+                } else if (data[lang]) {
+                    // استبدال النص النقي وحماية وسوم الأيقونات المدمجة (SVG) من الحذف
+                    if (element.children.length > 0) {
+                        for (let node of element.childNodes) {
+                            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== "") {
+                                node.textContent = data[lang];
+                                break;
+                            }
+                        }
+                    } else {
+                        element.textContent = data[lang];
+                    }
+                }
+            }
+        });
+    });
+
+    // 2. ترجمة نصوص الإحصائيات (مستمع شهرياً / تلاوة) مع حماية الأرقام الثابتة (1.2M / 450+)
+    const statBoxes = document.querySelectorAll(".stats-row .stat-box");
+    statBoxes.forEach((box, index) => {
+        const boxData = classTranslationData[".stats-row .stat-box"][index];
+        if (box && boxData) {
+            const textEl = box.querySelector(".stat-text");
+            if (textEl) {
+                if (!textEl.getAttribute('data-ar-content')) textEl.setAttribute('data-ar-content', textEl.textContent);
+                textEl.textContent = (lang === 'ar') ? textEl.getAttribute('data-ar-content') : boxData.statText[lang];
+            }
+        }
+    });
+
+    // 3. ترجمة وحماية الـ Placeholder الخاص بخانة البحث المودرن الذكية
+    const searchInput = document.getElementById("surahSearch");
+    if (searchInput) {
+        if (!searchInput.getAttribute('data-ar-placeholder')) {
+            searchInput.setAttribute('data-ar-placeholder', searchInput.placeholder);
+        }
+        searchInput.placeholder = (lang === 'ar') ? searchInput.getAttribute('data-ar-placeholder') : classTranslationData["#surahSearch"].placeholder[lang];
+    }
+
+    localStorage.setItem("appCurrentLang", lang);
+    const btnText = document.getElementById("customLangText");
+    if (btnText) btnText.textContent = labelTxt[lang];
+}
+
+function rotateLanguage() {
+    let current = localStorage.getItem("appCurrentLang") || "ar";
+    updateLanguage(langOrder[current]);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateLanguage(localStorage.getItem("appCurrentLang") || "ar");
+});
+
+  </script>
+</body>
+</html>
+
+
+

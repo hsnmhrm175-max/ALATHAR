@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7403580838932330">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- العناوين والوصف الأساسي للسيو لجوجل -->
+
+<title>التوبة من الذنوب والمعاصي | رحلة للرجوع إلى الله والثبات على الطاعة</title>
+<meta name="description" content="ابدأ رحلة التوبة من الذنوب والمعاصي والرجوع إلى الله بخطوات عملية يومية، مع أذكار الصباح والمساء والأدعية المأثورة ومتابعة التقدم للثبات على الطاعة.">
+
+<script>
+(function () {
+  if (!document.documentElement.classList.contains("is-app")) return;
+  navigator.share = function (d) {
+    d = d || {};
+    var b = window.median || window.gonative;
+    if (b && b.share && b.share.sharePage) {
+      var url = d.url || location.href;
+      var text = [d.title, d.text].filter(Boolean).join("\n");
+      if (text.indexOf(url) > -1) text = text.split(url).join("").trim(); /* عشان اللينك ما يتكررش */
+      try { b.share.sharePage({ url: url, text: text }); return Promise.resolve(); } catch (e) {}
+    }
+    return Promise.reject(new Error("share unavailable"));
+  };
+  navigator.canShare = function () { return true; };
+})();
+</script>
+
+
+ <link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/elag.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- الشاشة الأولى: اختيار الفئة العمرية -->
+    <div id="ageScreen" class="screen active">
+        <h1 id="elag-main-title">رحلة التوبة وبناء الذات</h1>
+        <p id="elag-main-desc">مرحباً بك في رحلة الرجوع إلى الله. اختر فئتك العمرية لنبدأ معاً خطوات التوبة والاستقامة:</p>
+        <div class="btn-group">
+            <button class="btn btn-gold" onclick="selectAge('10-30')" id="elag-age-1">من 10 إلى 30 سنة</button>
+            <button class="btn btn-gold" onclick="selectAge('30-50')" id="elag-age-2">من 30 إلى 50 سنة</button>
+            <button class="btn btn-gold" onclick="selectAge('50+')" id="elag-age-3">من 50 إلى بقية العمر</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: الدخول إلى رحلة التوبة -->
+    <div id="authScreen" class="screen">
+        <h2 id="authTitle">ابدأ رحلتك إلى الله</h2>
+        <p id="elag-auth-desc" style="margin-bottom: 30px; color: #94A3B8;">أدخل اسمك وكلمة مرور لحفظ تقدمك في رحلة التوبة والعودة إليها في أي وقت.</p>
+        <div class="form-group">
+            <label id="elag-label-user">اسم المستخدم:</label>
+            <input type="text" id="username" placeholder="اكتب اسمك هنا">
+        </div>
+        <div class="form-group">
+            <label for="password" id="elag-label-pass">كلمة المرور:</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" placeholder="••••••••">
+                <!-- زر العين المطور -->
+                <button type="button" id="togglePassword" class="toggle-password" aria-label="إظهار كلمة المرور">
+                    <!-- أيقونة العين المفتوحة -->
+                    <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <!-- أيقونة العين المشطوبة -->
+                    <svg id="eyeClosedIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-gold" onclick="handleAuth()" id="elag-auth-btn">ابدأ رحلة التوبة</button>
+        </div>
+        <p id="authError" style="color: #EF4444; margin-top: 15px; font-weight: 600;"></p>
+    </div>
+
+    <!-- الشاشة الثالثة: متابعة رحلة التوبة -->
+    <div id="dashboardScreen" class="screen">
+        <h2 id="elag-dash-title">لوحة متابعة التوبة والطاعات</h2>
+        <p id="welcomeUser" style="color: #D4AF37; font-size: 1.1rem;"></p>
+        <p id="currentWeekInfo" class="info-msg"></p>
+
+        <div class="table-responsive">
+            <table id="treatmentTable">
+                <p class="mobile-hint" id="elag-mobile-hint">
+👉 أدر شاشة الموبايل أو اسحب الجدول يميناً ويساراً لرؤية جميع الأيام
+                </p>
+                <thead>
+                    <tr>
+                        <th id="elag-th-tasks">خطوات التوبة والطاعات</th>
+                        <th id="elag-th-sat">السبت</th>
+                        <th id="elag-th-sun">الأحد</th>
+                        <th id="elag-th-mon">الإثنين</th>
+                        <th id="elag-th-tue">الثلاثاء</th>
+                        <th id="elag-th-wed">الأربعاء</th>
+                        <th id="elag-th-thu">الخميس</th>
+                        <th id="elag-th-fri">الجمعة</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- تظهر خطوات التوبة اليومية هنا -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="progress-box" id="elag-progress-box">
+            نسبة الإنجاز في رحلة التوبة هذا الأسبوع: <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="control-actions" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn logout-btn" onclick="logout()" id="elag-logout-btn">إغلاق اللوحة والخروج</button>
+            <button class="btn reset-data-btn" onclick="resetUserData()" id="elag-reset-btn">🔄 إعادة بياناتي</button>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="card-container" id="Azkar">
+    <!-- القائمة الرئيسية للأذكار -->
+    <div id="main-view" class="view-panel active">
+        <div class="main-menu-card">
+            <h1 class="main-title" id="azkar-main-title">الْوِرْدُ الْيَوْمِيُّ</h1>
+            <p class="main-desc" id="azkar-main-desc">اختر وردك اليومي لتبدأ الذكر والتقرب إلى الله</p>
+            
+            <div class="buttons-group">
+                <button class="btn btn-gold" onclick="showAzkar('morning')" id="azkar-btn-morning">أذكار الصباح</button>
+                <button class="btn btn-emerald" onclick="showAzkar('evening')" id="azkar-btn-evening">أذكار المساء</button>
+                <button class="btn btn-crimson" onclick="showAzkar('duas')" id="azkar-btn-duas">أدعية مأثورة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة عرض الأذكار -->
+    <div id="azkar-view" class="view-panel">
+        <div class="azkar-header">
+            <button class="btn-back-prominent" onclick="showMainView()" id="azkar-btn-back">✕ عودة</button>
+            <h2 id="azkar-title" class="sub-title">أذكار</h2>
+        </div>
+
+        <div id="zekr-slider" class="zekr-slider-container">
+            <div id="zekr-guide" class="zekr-guide-box"></div>
+
+            <div class="content-box">
+                <p id="zekr-text" class="zekr-text">جارٍ تحميل النص...</p>
+                <p id="zekr-source" class="zekr-source"></p>
+            </div>
+        </div>
+
+        <!-- عداد الذكر -->
+        <div class="counter-section">
+            <div class="target-badge" id="azkar-target-box">العدد المستهدف: <span id="target-number">0</span></div>
+            
+            <button id="counter-btn" class="counter-trigger" onclick="countPress()">
+                <span id="counter-number">0</span>
+                <span class="counter-label" id="azkar-counter-click">اضغط للتسبيح</span>
+            </button>
+        </div>
+
+        <div class="navigation-controls">
+            <button class="nav-btn" onclick="prevZekr()" id="azkar-btn-prev">السابق</button>
+            <span id="progress-text" class="progress-text">1 / 1</span>
+            <button class="nav-btn" onclick="nextZekr()" id="azkar-btn-next">التالي</button>
+        </div>
+    </div>
+</div>
+
+
+<div id="customLangWrapper" style="position:fixed; bottom:16px; left:16px; z-index:99999999;">
+
+    <button type="button" id="customLangBtn"
+        onclick="toggleLanguageMenu()"
+        style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        width:48px;
+        height:48px;
+        padding:0;
+        background:linear-gradient(135deg, rgba(15,35,80,.95), rgba(10,22,52,.98));
+        border:1.5px solid rgba(212,175,55,.65);
+        border-radius:50%;
+        color:#f6d574;
+        cursor:pointer;
+        box-shadow:0 10px 28px rgba(8,18,45,.45);
+        backdrop-filter:blur(16px);
+        -webkit-backdrop-filter:blur(16px);
+        transition:all .3s ease;
+        "
+        onmouseover="this.style.transform='translateY(-4px) scale(1.06)'; this.style.background='linear-gradient(135deg,#d4af37,#f3d06b)'; this.style.color='#0a1634'; this.querySelector('.globe-svg').style.transform='rotate(180deg)';"
+        onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.background='linear-gradient(135deg,rgba(15,35,80,.95),rgba(10,22,52,.98))'; this.style.color='#f6d574'; this.querySelector('.globe-svg').style.transform='rotate(0deg)';">
+
+        <svg class="globe-svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"
+            style="width:23px;height:23px;transition:transform .6s ease;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+    </button>
+
+    <!-- قائمة اختيار اللغة -->
+    <div id="languageMenu" style="
+        display:none;
+        position:absolute;
+        bottom:60px;
+        left:0;
+        width:165px;
+        padding:7px;
+        background:linear-gradient(145deg,#142344,#0a1634);
+        border:1px solid rgba(212,175,55,.65);
+        border-radius:14px;
+        box-shadow:0 12px 30px rgba(0,0,0,.4);
+        direction:rtl;
+    ">
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('ar')">
+            <span class="lang-name">العربية</span>
+            <span class="lang-code">AR</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('en')">
+            <span class="lang-name">English</span>
+            <span class="lang-code">EN</span>
+        </button>
+
+        <button type="button" class="language-option" onclick="selectSiteLanguage('fr')">
+            <span class="lang-name">Français</span>
+            <span class="lang-code">FR</span>
+        </button>
+
+    </div>
+</div>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+/* قائمة اللغات - Compact Premium Design */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+/* أزرار اللغات */
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* اسم اللغة */
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* اختصار اللغة */
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+/* تأثير المرور */
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+/* الخط الأميري لقائمة اللغات */
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* اختصارات اللغات تظل عصرية */
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+</style>
+
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+/* قائمة اللغات - Compact Premium Design */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+/* أزرار اللغات */
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* اسم اللغة */
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* اختصار اللغة */
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+/* تأثير المرور */
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+/* الخط الأميري لقائمة اللغات */
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* اختصارات اللغات تظل عصرية */
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+</style>
+
+ 
+
+<!-- استدعاء ملف الجافا سكريبت المصلح بالكامل -->
+<script src="js/elag.js"></script>
+<script src="js/nasr.js"></script>
+</body>
+</html>
+
+

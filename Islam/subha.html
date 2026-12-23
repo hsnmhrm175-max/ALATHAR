@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-7403580838932330">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>السبحة الالكترونية</title>
+
+<meta name="description" content="استخدم أدوات منصة الأثر الإسلامية: حاسبة الزكاة وحاسبة المواريث الشرعية، وعداد الذكر الإلكتروني، والمسابقات الدينية اليومية، في تجربة رقمية سهلة ومفيدة.">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+
+<style>
+    
+
+/* الأزرار البيضاوية الفخمة المطابقة لصورتك */
+.dhikr-box .dhikr-secondary-btn {
+    display: block; width: 100%; max-width: 280px; margin: 12px auto; padding: 14px;
+    font-size: 16px; font-weight: 500; color: #d4af37; background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 30px; cursor: pointer; transition: all 0.3s ease;
+}
+.dhikr-box .dhikr-secondary-btn:hover { background: rgba(212, 175, 55, 0.1); border-color: #d4af37; }
+
+/* أزرار الأذكار المضافة بداخل القائمة المنسدلة */
+#my-favorites-buttons-zone { width: 100%; max-width: 280px; margin: 10px auto; display: flex; flex-direction: column; gap: 10px; }
+.dhikr-box .fav-zone-hidden { display: none !important; }
+
+.dhikr-box .custom-added-zekr-btn {
+    width: 100%; padding: 12px 18px; background: rgba(0, 240, 255, 0.03); border: 1px solid rgba(0, 240, 255, 0.25);
+    color: #00f0ff; font-size: 15px; font-weight: 500; border-radius: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease;
+}
+.dhikr-box .custom-added-zekr-btn:hover { background: rgba(0, 240, 255, 0.08); border-color: #00f0ff; }
+.dhikr-box .zekr-badge-count { background: rgba(255, 255, 255, 0.08); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+
+/* 🔒 فئة السحر البرمجي لإخفاء الكارد الثاني تماماً لحين استدعائه 🔒 */
+.slide-scoped-wrapper .fav-card-hidden, 
+.dhikr-scoped-wrapper .fav-card-hidden {
+    display: none !important;
+}
+
+/* 🌟 تصميم زرار العودة المودرن الشيك جداً المضاف حديثاً 🌟 */
+.dhikr-box .dhikr-back-btn {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 15px auto 5px auto;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #8e93a3; /* لون رمادي هادئ ومودرن */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.dhikr-box .dhikr-back-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dhikr-box #tasbihBtn, .dhikr-box #favTasbihBtn { margin-bottom: 8px; }
+.dhikr-box #resetBtn, .dhikr-box #favResetBtn { margin-top: 15px; background: transparent; border: none; color: #555c6d; cursor: pointer; font-size: 14px; }
+.dhikr-box #resetBtn:hover, .dhikr-box #favResetBtn:hover { color: #ff3131; }
+/* =======================================================
+   🌟 تنسيق الدائرة والرقم النيوني لكارد الذكر المفضل المنفصل 🌟
+   ======================================================= */
+
+/* جعل حاوية الدائرة نسبية ليتوسطها الرقم بالملي */
+#custom-fav-card .circle-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+}
+
+/* ضبط لون الدائرة الـ SVG الخلفية والمتحركة بلمسة زرقاء نيوني فخمة */
+#custom-fav-card .progress-ring-bg {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.05); /* إطار خلفي خافت جداً */
+    stroke-width: 6px;
+}
+
+#custom-fav-card #favProgressCircle {
+    fill: transparent;
+    stroke: #00f0ff; /* لون تعبئة العداد أزرق نيوني ساحر */
+    stroke-width: 6px;
+    stroke-linecap: round;
+    transform: rotate(-90deg); /* تدوير بدء العداد من الأعلى */
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5)); /* توهج نيون ناعم لخط الدائرة */
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+/* 🎯 روعة وضع وتكثير الرقم في نص الدائرة تماماً 🎯 */
+#custom-fav-card #fav-count {
+  position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--text-pure);
+    font-weight: 500;
+}
+
+/* تنسيق زر التسبيح البيضاوي الخاص بالذكر المفضل (أزرق نيوني فخم ومطفي) */
+#custom-fav-card #favTasbihBtn {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin: 20px auto 12px auto;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00f0ff; /* خط أزرق */
+    background: rgba(0, 240, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.35); /* إطار أزرق نيوني رفيع جداً */
+    border-radius: 30px; /* تصميم بيضاوي مطابق لصورتك الأصلي */
+    cursor: pointer;
+    font-family: inherit;
+}
+#custom-fav-card #favTasbihBtn:hover {
+    background: #00f0ff;
+    color: #000000;
+    font-weight: bold;
+}
+
+@import url(https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600&display=swap);
+.quran-badge,.quran-video-title,.quran-intro-title{
+    font-family: 'Plus Jakarta Sans', 'Amiri', serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+.dhikr-box {
+    background: #0c1126;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    margin: 60px auto;
+    max-width: 450px;
+
+}
+
+.dhikr-box h4 {
+    color: var(--text-pure);
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+}
+
+.circle-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 30px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    width: 140px;
+    height: 140px;
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 6;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.3s;
+}
+
+#count {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    color: var(--text-pure);
+    font-weight: 700;
+}
+
+#tasbihBtn {
+    background: linear-gradient(135deg, #E5C158 0%, #B8860B 100%);
+    color: #060919;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    transition: all 0.2s ease;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    display: block;
+}
+
+#tasbihBtn:active {
+    transform: scale(0.96);
+}
+
+#resetBtn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+#resetBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-pure);
+}
+/* تنسيق زر المشاركة الذكي أسفل الدائرة */
+.dhikr-share-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.dhikr-share-btn {
+    background-color: #f0f4f8;
+    color: #2980b9;
+    border: 1px dashed #3498db;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.dhikr-share-btn:hover {
+    background-color: #e1f5fe;
+    transform: translateY(-1px);
+}
+
+/* تنسيق إضافي لزر التصفير لتمييزه */
+.dhikr-reset-danger-btn {
+    background-color: #fff5f5;
+    color: #e74c3c;
+    border: 1px solid #fed7d7;
+    margin-top: 15px;
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.dhikr-reset-danger-btn:hover {
+    background-color: #fed7d7;
+}
+
+
+:root {
+    --bg-main: #060919;
+    --bg-card: rgba(18, 24, 49, 0.6);
+    --bg-card-hover: rgba(28, 36, 73, 0.8);
+    --gold: #D4AF37;
+    --gold-glow: rgba(212, 175, 55, 0.3);
+    --text-pure: #FFFFFF;
+    --text-muted: #94A3B8;
+    --text-desc: #CBD5E1;
+    --border-color: rgba(212, 175, 55, 0.2);
+}
+/* =====================================
+   خلفية صفحة الأذكار — جميع الأجهزة
+===================================== */
+
+html,
+body {
+    background-color: #080808 !important;
+}
+
+/* خلفية المحتوى */
+body,
+main,
+#main,
+#content,
+.container,
+.container-fluid {
+    background-color: #080808;
+}
+
+/* منع ظهور خلفية بيضاء في حاويات الأذكار */
+.dhikr-scoped-wrapper,
+.slide-scoped-wrapper {
+    background-color: #080808 !important;
+}
+
+/* تحسين عرض الخلفية على الموبايل والتابلت */
+@media screen and (max-width: 1024px) {
+    html,
+    body {
+        background: #080808 !important;
+    }
+
+    .dhikr-scoped-wrapper,
+    .slide-scoped-wrapper {
+        background: #080808 !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* إصلاح زر سبحان الله للموبايل */
+#zekr #main-zekr-card #tasbihBtn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    max-width: 280px !important;
+    min-width: 0 !important;
+
+    margin: 0 auto !important;
+    padding: 14px 12px !important;
+
+    box-sizing: border-box !important;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    #zekr #main-zekr-card #tasbihBtn {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 18px !important;
+        padding: 13px 8px !important;
+    }
+}
+/* ضبط المسافة والعنوان على الموبايل */
+@media screen and (max-width: 480px) {
+
+    #zekr #main-zekr-card {
+        padding-top: 14px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    #zekr #main-zekr-card #main-card-title {
+        margin-top: 0 !important;
+        margin-bottom: 16px !important;
+        font-size: 1.2rem !important;
+        line-height: 1.5 !important;
+    }
+}
+</style>
+
+</head>
+<body>
+
+
+<!-- =========================================
+     قسم الأذكار والتسبيح
+     ========================================= -->
+<div class="dhikr-scoped-wrapper" id="zekr">
+
+    <section class="dhikr-box" id="main-zekr-card">
+        <h4 id="main-card-title">عطر فمك بذكر الله</h4>
+
+        <div class="circle-container">
+            <svg class="progress-ring" width="140" height="140">
+                <circle class="progress-ring-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="progress-ring-fill" cx="70" cy="70" r="60" id="progressCircle"></circle>
+            </svg>
+            <div id="count">0</div>
+        </div>
+
+        <div class="dhikr-text-display" style="margin-top: 15px;">
+            <h2 id="tasbihBtn" style="cursor:pointer; user-select:none;">سبحان الله</h2>
+        </div>
+
+        <div class="dhikr-share-container">
+            <button id="shareMainZekrBtn" class="dhikr-share-btn" title="مشاركة الذكر">🔗 مشاركة الذكر الحالي</button>
+        </div>
+
+        <div class="dhikr-controls-row" style="margin-top: 15px;">
+            <button id="addZekrBtn" class="dhikr-secondary-btn">➕ أضف ذكر مخصص</button>
+            <button id="favZekrBtn" class="dhikr-secondary-btn">⭐ أذكاري المفضلة</button>
+        </div>
+
+        <div id="my-favorites-buttons-zone" class="fav-zone-hidden"></div>
+
+        <button id="resetBtn" class="dhikr-reset-danger-btn">🗑️ تصفير وإعادة تعيين البيانات</button>
+    </section>
+
+    <section class="dhikr-box fav-card-hidden" id="custom-fav-card">
+        <h4 id="fav-card-title">اجعل قلبك مع الله</h4>
+
+        <div class="circle-container">
+            <svg class="progress-ring" width="140" height="140">
+                <circle class="progress-ring-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="progress-ring-fill" cx="70" cy="70" r="60" id="favProgressCircle"></circle>
+            </svg>
+            <div id="fav-count">0</div>
+        </div>
+
+        <div class="dhikr-text-display" style="margin-top: 15px;">
+            <h2 id="favTasbihBtn" style="cursor:pointer; user-select:none;">ذكري المفضل</h2>
+        </div>
+
+        <div class="dhikr-share-container">
+            <button id="shareFavZekrBtn" class="dhikr-share-btn" title="مشاركة الذكر">🔗 مشاركة هذا الذكر</button>
+        </div>
+
+        <button id="favResetBtn" class="dhikr-secondary-btn" style="margin-top: 10px; width: 100%;">🔄 إعادة عداد هذا الذكر</button>
+
+        <button id="backToMainBtn" class="dhikr-back-btn" style="margin-top: 10px; width: 100%;">📋 العودة للقائمة الرئيسية</button>
+    </section>
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+    // ==========================================
+    // 1. جلب العناصر والتهيئة الأساسية من الهيكل
+    // ==========================================
+    const countDisplay = document.getElementById("count");
+    const tasbihBtn = document.getElementById("tasbihBtn"); // نص الذكر العلوي الرئيسي
+    const resetBtn = document.getElementById("resetBtn"); 
+    const progressCircle = document.getElementById("progressCircle");
+    
+    // عناصر كارد الذكر المفضل المنفصل
+    const customFavCard = document.getElementById("custom-fav-card");
+    const mainZekrCard = document.getElementById("main-zekr-card");
+    const favCountDisplay = document.getElementById("fav-count");
+    const favTasbihBtn = document.getElementById("favTasbihBtn"); // نص الذكر العلوي المفضل
+    const favProgressCircle = document.getElementById("favProgressCircle");
+    const favResetBtn = document.getElementById("favResetBtn");
+    const backToMainBtn = document.getElementById("backToMainBtn");
+    
+    // عناصر نظام الحفظ والتحكم بالأزرار المفضلة
+    const addZekrBtn = document.getElementById("addZekrBtn");
+    const favZekrBtn = document.getElementById("favZekrBtn");
+    const favZone = document.getElementById("my-favorites-buttons-zone");
+
+    // عناصر أزرار المشاركة الجديدة المضافة
+    const shareMainZekrBtn = document.getElementById("shareMainZekrBtn");
+    const shareFavZekrBtn = document.getElementById("shareFavZekrBtn");
+
+    if (!countDisplay) return;
+
+    // مصفوفة الأذكار الأساسية ومحيط الدائرة
+    const adhkar = ["سبحان الله", "الحمد لله", "الله أكبر", "أستغفر الله"];
+    const circumference = 2 * Math.PI * 60; 
+
+    if(progressCircle) progressCircle.style.strokeDasharray = circumference;
+    if(favProgressCircle) favProgressCircle.style.strokeDasharray = circumference;
+
+    // استدعاء البيانات والتحميل من ذاكرة المتصفح المحلية
+    let currentIndex = parseInt(localStorage.getItem("dhikrIndex")) || 0;
+    let currentCount = parseInt(localStorage.getItem("dhikrCount")) || 0;
+    
+    let favCount = 0;
+    let favMax = 33;
+    let isListOpen = false;
+    
+    // جلب قاعدة بيانات الأذكار المفضلة المعتمدة
+    let userAzkarList = JSON.parse(localStorage.getItem("my_premium_azkar_db")) || [];
+
+    // صوت تك خفيف الأصلي
+    const clickSound = new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU...");
+    clickSound.volume = 0.3;
+
+    // دالات التحديث البصري للدوائر
+    function updateDisplay() {
+        countDisplay.textContent = currentCount;
+        tasbihBtn.textContent = adhkar[currentIndex];
+
+        const progress = currentCount / 33;
+        const offset = circumference - (progress * circumference);
+        if(progressCircle) progressCircle.style.strokeDashoffset = offset;
+    }
+
+    function updateFavRing() {
+        if (favProgressCircle) {
+            const offset = circumference - (favCount % favMax / favMax) * circumference;
+            favProgressCircle.style.strokeDashoffset = offset;
+        }
+    }
+
+    // دالة الاهتزاز التفاعلية للأجهزة المحمولة لإضافة لمسة واقعية للمسبحة
+    function triggerVibration(ms) {
+        if (navigator.vibrate) {
+            navigator.vibrate(ms);
+        }
+    }
+
+    // دالة مشاركة الأذكار الحية والمخصصة (المحمية والمعدلة لمنع الانهيار)
+    function shareText(text, limitInfo = "") {
+        const shareMessage = `🌸 ذكر ودعاء مستجاب: (${text}) ${limitInfo}\n📱 شاركني الأجر وعطر فمك بذكر الله عبر منصة الأثر الرقمية:\n🌐 `;
+        
+        // فحص أمني: إذا كان الملف يعمل محلياً من الجهاز (file://) لا تستدعي نظام المشاركة لمنع الانهيار وانسخ فوراً
+        if (window.location.protocol === 'file:') {
+            navigator.clipboard.writeText(shareMessage).then(() => {
+                alert("⚠️ تم نسخ نص الذكر ورابط المنصة بنجاح إلى الحافظة لمشاركتها يدوياً! 📋✨");
+            }).catch(() => {
+                alert("عذراً، حدث خطأ أثناء نسخ النص.");
+            });
+            return; // إنهاء الدالة هنا لحماية الصفحة من الانهيار المحلى
+        }
+
+        // إذا كان الموقع مرفوعاً أونلاين يعمل نظام المشاركة الطبيعي
+        if (navigator.share) {
+            navigator.share({
+                title: 'منصة الأثر الرقمية',
+                text: shareMessage,
+                url: 'https://elathar.info'
+            }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(shareMessage).then(() => {
+                alert("تم نسخ نص الذكر ورابط المنصة بنجاح لمشاركتها مع أصدقائك! 📋✨");
+            }).catch(() => {
+                alert("عذراً، متصفحك لا يدعم مشاركة الروابط تلقائياً.");
+            });
+        }
+    }
+
+    updateDisplay();
+
+    // دالة الضغط المشتركة للتسبيح الرئيسي (تعمل عند الضغط على النص العلوي أو الدائرة)
+    function handleMainTasbih() {
+        currentCount++;
+
+        clickSound.currentTime = 0;
+        clickSound.play().catch(() => {});
+        triggerVibration(40); // اهتزاز خفيف جداً عند كل تسبيحة
+
+        // تأثير تكبير وتصغير رقم العداد بشكل أنيق
+        countDisplay.style.transform = "translate(-50%, -50%) scale(1.2)";
+        setTimeout(() => countDisplay.style.transform = "translate(-50%, -50%) scale(1)", 120);
+
+        if (currentCount >= 33) {
+            currentCount = 0;
+            currentIndex++;
+            triggerVibration(); // نبضة اهتزاز مزدوجة عند اكتمال الـ 33
+            
+            if (currentIndex >= adhkar.length) {
+                currentIndex = 0;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 50, origin: { y: 0.6 } });
+                }
+                alert("أكملت 99 تسبيحة 🎉 تقبل الله منا ومنكم صالح الأعمال");
+            }
+        }
+
+        localStorage.setItem("dhikrCount", currentCount);
+        localStorage.setItem("dhikrIndex", currentIndex);
+        updateDisplay();
+    }
+
+    // ربط الحدث بنص الذكر العلوي الرئيسي
+    tasbihBtn.onclick = function(e) {
+        if(e) e.preventDefault();
+        handleMainTasbih();
+    }
+
+    // ربط حدث المشاركة للذكر الرئيسي الحالي
+    if (shareMainZekrBtn) {
+        shareMainZekrBtn.onclick = function(e) {
+            if(e) e.preventDefault();
+            shareText(adhkar[currentIndex], "بعدد 33 مرة");
+        }
+    }
+    // ==========================================
+    // 4. نظام إضافة الأذكار وحفظها مخفية (قواعد البيانات)
+    // ==========================================
+    addZekrBtn.onclick = function(e) {
+        if(e) { e.preventDefault(); e.stopPropagation(); } 
+        
+        const textInput = prompt("أدخل نص الذكر المخصص الشريف:");
+        if (!textInput || textInput.trim() === "") return;
+
+        const limitInput = prompt("أدخل عدد التكرارات المطلوبة لهذا الذكر:", "33");
+        if (limitInput === null) return; 
+        
+        const parsedLimit = parseInt(limitInput);
+        if (isNaN(parsedLimit) || parsedLimit <= 0) {
+            alert("يرجى إدخال رقم تكرار صحيح.");
+            return;
+        }
+
+        const confirmSave = confirm(`هل تود حفظ ذكر (${textInput.trim()}) بعدد ${parsedLimit} مرة في قائمة أذكارك المفضلة؟`);
+        
+        if (confirmSave) {
+            userAzkarList = JSON.parse(localStorage.getItem("my_premium_azkar_db")) || [];
+            
+            const zekrObj = { id: Date.now(), text: textInput.trim(), limit: parsedLimit };
+            userAzkarList.push(zekrObj);
+            localStorage.setItem("my_premium_azkar_db", JSON.stringify(userAzkarList));
+
+            alert("تم الحفظ بنجاح بداخل قائمة أذكارك المفضلة.");
+        } else {
+            alert("تم إلغاء عملية الحفظ.");
+        }
+        
+        if (favZone) {
+            favZone.classList.add('fav-zone-hidden');
+        }
+        isListOpen = false;
+    }
+
+    // دالة بناء وتوليد أزرار الأذكار المضافة
+    favZekrBtn.onclick = function(e) {
+        if(e) { e.preventDefault(); e.stopPropagation(); }
+        if (!favZone) return;
+        
+        if (isListOpen) {
+            favZone.classList.add('fav-zone-hidden');
+            isListOpen = false;
+        } else {
+            favZone.innerHTML = '';
+            userAzkarList = JSON.parse(localStorage.getItem("my_premium_azkar_db")) || [];
+
+            if (userAzkarList.length === 0) {
+                favZone.innerHTML = `<p style="color: #4a5160; font-size: 13px; text-align: center; margin: 5px 0;">لم تقم بإضافة أذكار بعد.</p>`;
+            } else {
+                userAzkarList.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'custom-added-zekr-btn';
+                    btn.innerHTML = `<span>${item.text}</span> <span class="zekr-badge-count">${item.limit} مرة</span>`;
+                    
+                    btn.onclick = function(ev) {
+                        if(ev) { ev.preventDefault(); ev.stopPropagation(); }
+                        favCount = 0;
+                        favMax = item.limit;
+                        document.getElementById('fav-card-title').innerText = "اجعل قلبك مع الله";
+                        favTasbihBtn.textContent = item.text; // إسناد النص المختار للأعلى
+                        favCountDisplay.textContent = favCount;
+                        updateFavRing();
+
+                        if(mainZekrCard) mainZekrCard.classList.add('fav-card-hidden');
+                        if(customFavCard) customFavCard.classList.remove('fav-card-hidden');
+                        favZone.classList.add('fav-zone-hidden');
+                        isListOpen = false;
+                    };
+                    favZone.appendChild(btn);
+                });
+            }
+            favZone.classList.remove('fav-zone-hidden');
+            isListOpen = true;
+        }
+    }
+
+    // ==========================================
+    // 5. التحكم والضغط بداخل كارد المفضل المنفصل الثاني
+    // ==========================================
+    if (favTasbihBtn) {
+        favTasbihBtn.onclick = function(e) {
+            if(e) e.preventDefault();
+            favCount++;
+            clickSound.currentTime = 0;
+            clickSound.play().catch(() => {});
+            triggerVibration(40); // اهتزاز تفاعلي عند التسبيح المخصص
+
+            favCountDisplay.style.transform = "translate(-50%, -50%) scale(1.2)";
+            setTimeout(() => favCountDisplay.style.transform = "translate(-50%, -50%) scale(1)", 120);
+
+            favCountDisplay.textContent = favCount;
+            updateFavRing();
+
+            if (favCount % favMax === 0) {
+                triggerVibration(); // نبضة اكتمال الذكر المخصص
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 50, spread: 35, origin: { y: 0.6 } });
+                }
+            }
+        }
+    }
+
+    // ربط حدث المشاركة للذكر المفضل الحالي المخصص
+    if (shareFavZekrBtn) {
+        shareFavZekrBtn.onclick = function(e) {
+            if(e) e.preventDefault();
+            shareText(favTasbihBtn.textContent, `بعدد تكرار ${favMax} مرة`);
+        }
+    }
+
+    if (favResetBtn) {
+        favResetBtn.onclick = function(e) {
+            if(e) e.preventDefault();
+            favCount = 0;
+            favCountDisplay.textContent = favCount;
+            updateFavRing();
+        }
+    }
+
+    if (backToMainBtn) {
+        backToMainBtn.onclick = function(e) {
+            if(e) e.preventDefault();
+            if(customFavCard) customFavCard.classList.add('fav-card-hidden');
+            if(mainZekrCard) mainZekrCard.classList.remove('fav-card-hidden');
+        }
+    }
+
+    // ==========================================
+    // 6. زرار إعادة بياناتي (تصفير ومسح فوري وشامل)
+    // ==========================================
+    resetBtn.onclick = function(e) {
+        if(e) e.preventDefault();
+        if (confirm("تنبيه: سيتم تصفير كافة العدادات وحذف جميع أذكارك المفضلة المضافة نهائياً من هذا المتصفح، هل تود الاستمرار؟")) {
+            currentCount = 0;
+            currentIndex = 0;
+            favCount = 0;
+            
+            userAzkarList = []; 
+            if (favZone) {
+                favZone.innerHTML = `<p style="color: #4a5160; font-size: 13px; text-align: center; margin: 5px 0;">لم تقم بإضافة أذكار بعد.</p>`;
+                favZone.classList.add('fav-zone-hidden');
+            }
+            isListOpen = false;
+            
+            localStorage.removeItem("dhikrCount");
+            localStorage.removeItem("dhikrIndex");
+            localStorage.removeItem("my_premium_azkar_db");
+            
+            updateDisplay();
+            if (customFavCard) customFavCard.classList.add('fav-card-hidden');
+            if (mainZekrCard) mainZekrCard.classList.remove('fav-card-hidden');
+            
+            alert("تمت إعادة تعيين كافة البيانات ومسح الأذكار بنجاح.");
+        }
+    }
+});
+
+// الأكواد الإضافية الملحقة بكودك الأصلي للـ SEO والتحرك العلوي
+if (typeof gtag === 'function') {
+    gtag('event', 'purchase_click', { 'event_category': 'CTA' });
+}
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressBar = document.getElementById('scrollProgress');
+    if (progressBar) {
+        progressBar.style.width = scrolled + '%';
+    }
+});
+</script>
+
+
+</body>
+</html>

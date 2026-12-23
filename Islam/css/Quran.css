@@ -1,0 +1,840 @@
+
+/* ==========================================
+   ELATHAR - PREMIUM RESPONSIVE DESIGN
+   Final CSS
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #060919;
+    --bg-card: #101a30;
+    --bg-card-hover: #192744;
+    --gold: #D4AF37;
+    --gold-light: #F1D477;
+    --gold-glow: rgba(212,175,55,.25);
+    --text-pure: #FFFFFF;
+    --text-muted: #AAB8CC;
+    --text-desc: #D5DFEC;
+    --border-color: rgba(212,175,55,.24);
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg-main);
+    color: var(--text-pure);
+    font-family: 'Plus Jakarta Sans', 'Amiri', serif;
+    line-height: 1.8;
+    overflow-x: clip;
+}
+
+img, video {
+    max-width: 100%;
+}
+
+.container-custom {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+
+.main-header {
+    width: 100%;
+    text-align: center;
+    padding: 80px 24px 50px;
+    background:
+        radial-gradient(ellipse at top, #172344 0%, #060919 75%);
+    border-bottom: 1px solid rgba(212,175,55,.14);
+}
+
+.main-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.main-title span {
+    color: var(--gold-light);
+}
+
+.subtitle {
+    font-size: .98rem;
+    color: var(--text-muted);
+}
+
+/* HERO */
+
+.hero-section {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    padding: 65px 20px;
+    margin: 0 auto;
+}
+
+.quran-avatar {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    padding: 8px 24px 22px;
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.8rem);
+    font-weight: 400;
+    line-height: 2;
+    text-align: center;
+    direction: rtl;
+    color: var(--gold-light);
+    background: linear-gradient(180deg, #fff3c4, #e6c35c 55%, #c9a032);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 10px rgba(212,175,55,.3));
+}
+
+/* خط زخرفي تحت البسملة */
+.quran-avatar::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* النجمة اللي في نص الخط */
+.quran-avatar::after {
+    content: '۞';
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    font-size: 18px;
+    line-height: 1;
+    -webkit-text-fill-color: #d4af37;
+}
+
+.hero-section h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 20px;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-desc);
+}
+
+/* FEATURES */
+
+.features-section {
+    width: 100%;
+    padding: 60px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-header h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.9rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+}
+
+.accent-line {
+    width: 55px;
+    height: 3px;
+    background: linear-gradient(90deg, #B8860B, #FFE18A);
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.feat-card {
+    min-width: 0;
+    background: linear-gradient(145deg, #15213b, #0d1529);
+    border: 1px solid rgba(212,175,55,.14);
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: right;
+    transition: background .3s ease, border-color .3s ease, transform .3s ease;
+}
+
+.feat-card:hover {
+    background: linear-gradient(145deg, #1c2b4b, #111d35);
+    transform: translateY(-5px);
+    border-color: rgba(212,175,55,.5);
+}
+
+.feat-card h4 {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--gold-light);
+}
+
+.feat-card p {
+    font-size: .97rem;
+    color: var(--text-desc);
+}
+
+/* INFORMATION */
+
+.info-section {
+    width: 100%;
+    padding: 40px 0;
+}
+
+.info-glass {
+    width: 100%;
+    background: linear-gradient(145deg, #111d35, #0b1327);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 45px;
+    text-align: center;
+}
+
+.info-glass h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.9rem;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+}
+
+.info-glass p {
+    font-size: 1.05rem;
+    color: var(--text-desc);
+    max-width: 850px;
+    margin: 0 auto 30px;
+    text-align: justify;
+    text-align-last: center;
+}
+
+.quote-box {
+    border-top: 1px dashed rgba(212,175,55,.3);
+    padding-top: 25px;
+}
+
+.quote-box p {
+    font-family: 'Amiri', serif;
+    font-size: 1.45rem;
+    color: var(--gold-light);
+    margin-bottom: 5px;
+}
+
+.quote-box span {
+    font-size: .9rem;
+    color: var(--text-muted);
+}
+
+/* DOWNLOAD */
+
+.download-section {
+    width: 100%;
+    padding: 55px 35px;
+    background: linear-gradient(145deg, #15213b, #0c152a);
+    border: 1px solid rgba(212,175,55,.18);
+    border-radius: 24px;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.download-section h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.9rem;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+}
+
+.warning {
+    color: var(--text-desc);
+    font-size: .95rem;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: 0 auto 28px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.modern-btn {
+    padding: 15px 34px;
+    border-radius: 13px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-family: 'Amiri', serif;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #F4D77C, #C39420);
+    color: #101421;
+    box-shadow: 0 7px 22px rgba(212,175,55,.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(212,175,55,.35);
+}
+
+.btn-secondary {
+    background: rgba(212,175,55,.05);
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+}
+
+.btn-secondary:hover {
+    background: rgba(212,175,55,.12);
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+.main-footer {
+    width: 100%;
+    text-align: center;
+    padding: 40px 24px;
+    background: #03050e;
+    border-top: 1px solid rgba(255,255,255,.05);
+    font-size: .95rem;
+    color: var(--text-desc);
+}
+
+.main-footer p {
+    font-family: 'Amiri', serif;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+/* HERO VIDEO */
+
+.hiro-section {
+    position: relative;
+    width: 100%;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 50px;
+    border-radius: 12px;
+}
+
+.bg-video {
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* SCROLL PROGRESS */
+
+#scrollProgress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to left, #D4AF37, #FFE18A);
+    width: 0%;
+    z-index: 99999;
+    transition: width .1s ease;
+    box-shadow: 0 2px 12px rgba(212,175,55,.45);
+}
+
+/* ANIMATIONS */
+
+@keyframes pulseGlow {
+    0% {
+        transform: translate(-50%,-50%) scale(.8);
+        opacity: .5;
+    }
+    50% {
+        transform: translate(-50%,-50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%,-50%) scale(.8);
+        opacity: .5;
+    }
+}
+
+#tasbihBtn,
+.modern-btn {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#tasbihBtn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(212,175,55,.3);
+}
+
+/* QURAN VIDEO CARD */
+
+.quran-video-card {
+    width: calc(100% - 30px);
+    max-width: 820px;
+    margin: 35px auto;
+    padding: 0;
+    overflow: hidden;
+    direction: rtl;
+    background: linear-gradient(145deg, #111e34, #0a1222);
+    border: 1px solid rgba(212,175,55,.2);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.45);
+    font-family: inherit;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.quran-video-card:hover {
+    border-color: rgba(212,175,55,.5);
+    box-shadow: 0 18px 40px rgba(0,0,0,.6);
+}
+
+.quran-video-header {
+    padding: 22px 25px;
+    background: linear-gradient(135deg, #182944, #101a2d);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.quran-badge {
+    display: inline-block;
+    background: rgba(212,175,55,.12);
+    color: var(--gold-light);
+    border: 1px solid rgba(212,175,55,.3);
+    padding: 5px 13px;
+    font-size: 12px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.quran-video-title {
+    color: #fff;
+    font-size: 20px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.quran-video-wrapper {
+    width: 100%;
+    background: #050a12;
+    line-height: 0;
+}
+
+.quran-video-wrapper video {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    display: block;
+    object-fit: contain;
+}
+
+.quran-video-footer {
+    padding: 25px;
+    background: #0b1424;
+    border-top: 1px solid rgba(255,255,255,.05);
+}
+
+.quran-intro-title {
+    color: var(--gold-light);
+    font-size: 18px;
+    margin: 0 0 12px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.quran-description {
+    color: #C4D1E2;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.85;
+    text-align: justify;
+}
+
+/* DHIKR WRAPPER - لا نفرض عرض ثابت */
+
+.dhikr-scoped-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+
+    .container-custom {
+        padding-inline: 18px;
+    }
+
+    .main-header {
+        padding: 60px 18px 38px;
+    }
+
+  
+
+    .hero-section {
+        padding: 45px 18px;
+    }
+
+    .features-section {
+        padding: 40px 0;
+    }
+
+    .features-grid {
+        gap: 16px;
+    }
+
+    .feat-card {
+        padding: 22px 18px;
+    }
+
+    .info-section {
+        padding: 25px 0;
+    }
+
+    .info-glass {
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+
+    .download-section {
+        padding: 38px 22px;
+        margin-bottom: 45px;
+        border-radius: 18px;
+    }
+
+    .hiro-section {
+        width: 100%;
+        min-height: 480px;
+        height: auto;
+    }
+
+    .quran-video-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 22px auto;
+    }
+
+    .quran-video-header,
+    .quran-video-footer {
+        padding: 18px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .container-custom {
+        padding-inline: 14px;
+    }
+
+    .main-header {
+        padding: 48px 14px 30px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: .88rem;
+    }
+
+ 
+
+    .hero-section {
+        padding: 35px 10px;
+    }
+
+    .hero-section h2 {
+        font-size: 1.65rem;
+    }
+
+    .hero-desc {
+        font-size: .98rem;
+    }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    .section-header h3 {
+        font-size: 1.6rem;
+    }
+
+    .features-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .feat-card {
+        width: 100%;
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .info-section,
+    .download-section,
+    .dhikr-scoped-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+    }
+
+    .info-glass {
+        padding: 22px 15px;
+        border-radius: 16px;
+    }
+
+    .info-glass h3,
+    .download-section h3 {
+        font-size: 1.55rem;
+    }
+
+    .info-glass p {
+        font-size: .95rem;
+    }
+
+    .quote-box p {
+        font-size: 1.2rem;
+    }
+
+    .download-section {
+        padding: 28px 16px;
+        margin-bottom: 35px;
+        border-radius: 16px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .modern-btn {
+        width: 100%;
+        padding: 13px 18px;
+        font-size: 1rem;
+    }
+
+    .hiro-section {
+        width: 100%;
+        min-height: 420px;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .quran-video-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 20px auto;
+        border-radius: 13px;
+    }
+
+    .quran-video-header,
+    .quran-video-footer {
+        padding: 15px;
+    }
+
+    .quran-video-title {
+        font-size: 17px;
+    }
+
+    .quran-video-wrapper video {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+    }
+
+    .quran-intro-title {
+        font-size: 16px;
+    }
+
+    .quran-description {
+        font-size: 14px;
+    }
+
+    .main-footer {
+        padding: 30px 15px;
+    }
+}
+
+/* EXTRA SMALL SCREENS */
+
+@media (max-width: 350px) {
+
+    .container-custom {
+        padding-inline: 10px;
+    }
+
+    .main-title {
+        font-size: 1.75rem;
+    }
+
+    .feat-card {
+        padding: 18px 14px;
+    }
+
+    .info-glass,
+    .download-section {
+        padding: 20px 12px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+/* قائمة اللغات - Compact Premium Design */
+#languageMenu {
+    width: 148px !important;
+    padding: 6px !important;
+    background: linear-gradient(145deg, #14284d, #09152d) !important;
+    border: 1px solid rgba(212,175,55,.55) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+/* أزرار اللغات */
+#languageMenu .language-option {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px !important;
+    margin: 3px 0 !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.045) !important;
+    color: #fff !important;
+    font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* اسم اللغة */
+#languageMenu .lang-name {
+    color: #f5f7fc !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* اختصار اللغة */
+#languageMenu .lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    min-width: 26px;
+    height: 20px;
+    padding: 0 !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #f3d778, #d4af37) !important;
+    color: #102044 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .4px;
+    box-shadow: none !important;
+}
+
+/* تأثير المرور */
+#languageMenu .language-option:hover {
+    background: rgba(212,175,55,.16) !important;
+    border-color: rgba(212,175,55,.55) !important;
+    transform: translateX(-2px);
+}
+
+#languageMenu .language-option:hover .lang-name {
+    color: #f6d574 !important;
+}
+
+#languageMenu .language-option:hover .lang-code {
+    background: #fff !important;
+    color: #102044 !important;
+}
+
+/* الخط الأميري لقائمة اللغات */
+#languageMenu .language-option,
+#languageMenu .lang-name {
+    font-family: 'Amiri', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* اختصارات اللغات تظل عصرية */
+#languageMenu .lang-code {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 9px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
